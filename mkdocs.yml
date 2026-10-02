@@ -72,6 +72,8 @@ plugins:
       blog_toc: true
       post_url_format: "{slug}"
       archive: false
+  - redirects
+  - macros
 
 nav:
   - Home: index.md
@@ -81,4 +83,6 @@ nav:
 not_in_nav: |
   main.md
   drafts/*
+  snippets/*
+  links.md
 
