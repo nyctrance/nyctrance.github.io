@@ -16,11 +16,11 @@
     if (!container) return;
 
     // 1. Get all top-level cards and inject right-floated badges on card headers
-    const cards = Array.from(document.querySelectorAll('.md-typeset .admonition.ccard.h2'));
+    const cards = Array.from(document.querySelectorAll('.md-typeset :is(.admonition.ccard.h2, details.ccard.h2)'));
     const totalCards = cards.length;
 
     cards.forEach((card, index) => {
-      const titleElem = card.querySelector('.admonition-title');
+      const titleElem = card.querySelector('.admonition-title, summary');
       if (titleElem && !titleElem.querySelector('.card-pagination-badge')) {
         const badge = document.createElement('span');
         badge.className = 'card-pagination-badge';
@@ -67,7 +67,7 @@
     // 4. Update parent card highlight when a heading is active
     function syncCardHighlight(targetElem) {
       if (!targetElem) return;
-      const parentCard = targetElem.closest('.admonition.ccard.h2') || (targetElem.classList.contains('ccard') ? targetElem : null);
+      const parentCard = targetElem.closest('.admonition.ccard.h2, details.ccard.h2') || (targetElem.classList.contains('ccard') ? targetElem : null);
       cards.forEach(card => {
         if (card === parentCard) {
           card.classList.add('is-current-card');
@@ -87,6 +87,10 @@
       syncCardHighlight(targetElem);
 
       if (targetElem) {
+        const detailsParent = targetElem.closest('details');
+        if (detailsParent && !detailsParent.open) {
+          detailsParent.open = true;
+        }
         targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
         history.replaceState(null, '', '#' + targetId);
       } else {
@@ -166,12 +170,33 @@
     window.addEventListener('keydown', onKeyDown);
   }
 
+  // 8. Make blog post excerpt cards clickable
+  function initPostCardClicks() {
+    const postCards = document.querySelectorAll('.md-post.md-post--excerpt');
+    postCards.forEach(card => {
+      if (card.dataset.hasCardClick) return;
+      card.dataset.hasCardClick = 'true';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, input, select, textarea')) return;
+        const link = card.querySelector('.md-post__action a, h2 a.toclink');
+        if (link && link.href) {
+          link.click();
+        }
+      });
+    });
+  }
+
+  function init() {
+    initTOCReader();
+    initPostCardClicks();
+  }
+
   // Material for MkDocs instant loading compatibility
   if (typeof document$ !== 'undefined') {
-    document$.subscribe(initTOCReader);
+    document$.subscribe(init);
   } else if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTOCReader);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    initTOCReader();
+    init();
   }
 })();
