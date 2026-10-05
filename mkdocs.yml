@@ -94,7 +94,6 @@ nav:
 
 not_in_nav: |
   main.md
-  drafts/*
   snippets/*
   links.md
 
