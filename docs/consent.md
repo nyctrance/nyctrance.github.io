@@ -3,8 +3,6 @@ title: Consent
 hide_title: true
 ---
 
-<h1 class="visually-hidden">Consent</h1>
-
 !!! ccard "What is Consent?" {:what-is-consent}
     Consent requires:
 
@@ -12,13 +10,7 @@ hide_title: true
     * privacy & no recordings
     * negotiation & safewords
 
-    We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-greater-ohio/media/blog-copy-2/would-you-like-fries-with-that-the-5-pillars-of-consent-everyone-should-know) (though go ahead and talk about other models with us, we're dorks, we love that!)
-
-    * **F**reely Given
-    * **R**eversible
-    * **I**nformed
-    * **E**nthusiastic (and while we're here, Explicit!)
-    * **S**pecific
+    {{ snippet("snippets/fries.md") | indent(4) }}
 
 !!! ccard "Be a good human" {:be-a-good-human}
     Listen. Be honest. Ask (don't guess). Try things. Say yes. Say no. Respect privacy. Respect people.
