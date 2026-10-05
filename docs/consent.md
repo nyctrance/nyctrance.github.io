@@ -1,5 +1,6 @@
 ---
 title: Consent
+hide_title: true
 ---
 
 <h1 class="visually-hidden">Consent</h1>

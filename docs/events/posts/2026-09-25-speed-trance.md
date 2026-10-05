@@ -7,9 +7,6 @@ categories:
   - Speed Trance
   - Munch
 ---
-
-# September 25th Speed Trance & Munch
-
 <!-- --8<-- [start:summary] -->
 * **munch**: 5pm – 6pm (Madison Square Park)
 * **speed trance**: 6pm – 10pm (Chelsea venue)

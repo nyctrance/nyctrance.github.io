@@ -63,7 +63,7 @@ markdown_extensions:
   - footnotes
   - toc:
       permalink: true
-      toc_depth: 4
+      toc_depth: 3
 
 plugins:
   - search
@@ -72,13 +72,23 @@ plugins:
       blog_toc: true
       post_url_format: "{slug}"
       archive: false
+  - blog:
+      blog_dir: articles
+      blog_toc: true
+      post_url_format: "{slug}"
+      archive: false
   - redirects
   - macros
+
+hooks:
+  - hooks/unlisted.py
+  - hooks/page_titles.py
 
 nav:
   - Home: index.md
   - Consent: consent.md
   - Events: events/index.md
+  - Articles: articles/index.md
 
 not_in_nav: |
   main.md
