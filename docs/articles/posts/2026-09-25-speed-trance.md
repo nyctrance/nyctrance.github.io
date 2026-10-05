@@ -1,17 +1,14 @@
 ---
+date: 2026-09-25
 title: "Speed Trance: Workshop Outline & Speaker Notes"
-search:
-  exclude: true
+slug: speed-trance
+description: "A 4-hour recreational hypnosis workshop combining theory, consent, and alternating partner practice."
+unlisted: true
 pagination: true
+categories:
+  - classnotes
 ---
-
-<div data-pagination="true" style="display:none"></div>
-
-# Speed Trance: Workshop Master Outline & Speaker Notes
-
-<div class="subtitle" style="margin-bottom: 1.5rem; font-size: 1.05rem; opacity: 0.85;">
-  A 4-hour recreational and kink hypnosis workshop combining theory, consent, and alternating partner practice.
-</div>
+<!-- more -->
 
 !!! ccard h2 "Overview & Logistics" {:overview}
     ### Workshop Logistics {: #overview-logistics }
@@ -23,14 +20,14 @@ pagination: true
         * `18:50 – 19:10`: **4. Theory 1**: Subject Skills
         * `19:10 – 19:40`: **5. Practice 2**: Progressive Muscle Relaxation & Catalepsy
         * `19:40 – 20:10`: **6. Practice 3**: Eye Fixation Inductions & Sensory Phenomena
-        * `20:10 – 20:30`: **7. Theory 2**: "Difficult Brains", Analytical Minds & Cognitive Overload
+        * `20:10 – 20:30`: **7. Theory 2**: Modalities, Styles & "Tricky Brains"
         * `20:30 – 21:00`: **8. Practice 4**: Handshake Interrupt, Fractionation & Triggers
         * `21:00 – 21:10`: **9. Closing Ceremonies** (Room-wide grounding & de-roling)
         * `21:10 – 21:30`: **10. Encore**: Confusion Inductions & The "I Don't Know" Game
         * `21:30 – 22:00+`: **11. Open Floor & Free Play**
 
     ### Room Setup & Logistics {: #overview-room }
-    * Scattered pairs of facing chairs (inner ring stays seated; outer ring rotates).
+    * Scattered pairs of facing chairs.
     * Nametags: **Green** (welcome active coaching/corrections during practice), **anything else** (normal amounts of space; play without unsolicited interventions).
 
 !!! ccard h2 "1. Preamble (18:00 – 18:20)" {:preamble}
@@ -42,47 +39,22 @@ pagination: true
     Hypnosis is twelve phenomena in a trench coat.
 
     #### 1. The Magic Circle {: #preamble-rules }
-    *The 'consecrated spot' cannot be formally distinguished from the play-ground.* [(*Johan Huizinga*)](https://en.wikipedia.org/wiki/Magic_circle_(games))
-
-    * Soccer: no hands, yes chase.
-    * Workspace: yes hands, no chase.
-    * [I once cried at a sudoku because of friendship!](https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=000N4Q)
+    {{ snippet("snippets/magic-circle.md") | indent(4) }}
 
     #### 2. Consent creates play {: #preamble-consent }
-    *what separates boxing from assault?*
-
-    * **F**reely given
-    * **R**eversible
-    * **I**nformed
-    * **E**nthusiastic (& Explicit!)
-    * **S**pecific
+    {{ snippet("snippets/fries.md") | indent(4) }}
 
     #### 3. The player is the subject {: #preamble-science }
-    *this is about behavior and experiences*
-
-    * **Higher-Order Thought (HOT)**: Conscious experience happens when we have meta-thoughts about our own underlying mental states (*David Rosenthal*).
-    * **Cold Control**: A hypnotic response is a voluntary, executive action performed while avoiding the higher-order thought of *intending* it (*Zoltan Dienes*).
-    * *TL;DR*: The subject's brain is doing the heavy lifting; "intention" and "automaticity" are subjective experiences.
+    {{ snippet("snippets/hot-cold-control.md") | indent(4) }}
 
     #### 4. The hypnotist is the director {: #preamble-cream }
-    *You have to make the golden circle and invite your player*
-
-    * **C**ontext: setting the expectation that hypnosis is happening
-    * **R**apport: connection; sympathetic, authoritative, or playful
-    * **E**xpectation: what the subject believes will occur
-    * **A**bsorption: the subject's focus material
-    * **M**otivation: why they want to participate
+    {{ snippet("snippets/cream.md") | indent(4) }}
 
     #### 5. Negotiation {: #preamble-negotiation }
-    *Therefore: the hypnotist and subject use negotiation to establish trust and the context of play.*
-
-    * Touch?: Where, how?
-    * Suggestions?: Hypnotic triggers? Limits?
-    * Preexistings?: phobias? (Emotional) triggers? Medical conditions?
-    * Style?: permissive vs authoritative; direct vs indirect; fast vs slow; modalities...
+    {{ snippet("snippets/negotiation-checkpoints.md") | indent(4) }}
 
 !!! ccard h2 "2. Opening Ceremonies (18:20 – 18:30)" {:opening-ceremonies}
-    *Lock the doors! Establishing our golden circle.*
+    *Lock the doors! Establishing our magic circle.*
 
     ### Group Agreement & Consent {: #opening-agreements }
     * Recreational context; potential for emotional "splash" or abreaction.
@@ -147,27 +119,14 @@ pagination: true
     *Reframing the subject's role from passive to active, defining core skills, and establishing brakes.*
 
     ### Subject Skills {: #theory-1-skills }
-    * **Engage**: Focus on the words as much as you can. Suspend analysis until the debrief. Testing to see if you are yet is refusing to play soccer while standing on the field.
-    * **Imagine**: Whatever is described, picture or feel it immediately, acting as described. Play along! Committing to the reality of the scene leads to a genuine, unique experience.
-    * **Prep**: Frontload decisions so you can play knowing you have the power to stop at any time. Ask for what you want!
+    {{ snippet("snippets/subject-skills.md") | indent(4) }}
 
-    ### Convincers {: #theory-1-convincers }
-    * **Somatization**. Mind drives physical sensations: imagining holding a balloon makes your arm feel light; imagining a cold movie theater raises goosebumps.
-    * **It's a gradient**: Any hesitation, heaviness, or shift in sensation is a successful experiment.
-    * **Carleton Skill Training Program**:
-        * Imagine doing the thing
-        * Imagine doing the thing and it was automatic
-        * Do the thing, imagining the reaction was automatic
-    * **Pacing and leading**/**Yes-sets**: 4 truths/1 suggestion... 1 truth/4 suggestions.
+    ### Convincers & Carleton Skills {: #theory-1-convincers }
+    {{ snippet("snippets/c-s-t-p.md") | indent(4) }}
 
     ### Safewords & Self-Clearing {: #theory-1-safewords }
-    * Good brakes allow you to drive fast.
-    * This is speedrunning intimacy, with all pros & cons.
-    * **Safewords**:
-        * 🟢 **Green**: Yes, good, keep going!
-        * 🟡 **Yellow**: Pause, check in, adjust pacing (or tap twice).
-        * 🔴 **Red**: Stop immediately, end scene (or continuous tapping).
-    * **Agency**: All hypnosis is self-hypnosis. You are never trapped: count up, stretch, and wake yourself up. No mind-work needs to last any longer than you agreed.
+    {{ snippet("snippets/safewords-agency.md") | indent(4) }}
+
 
 !!! ccard h2 "5. Practice 2: Progressive Muscle Relaxation & Catalepsy (19:10 – 19:40)" {:practice-2-pmr-catalepsy}
     *Putting it together, relaxation, suggestion.*
@@ -263,27 +222,13 @@ pagination: true
     *Why relaxation fails racing minds, neurodiverse sensory profiles, and how to harness cognitive overload.*
 
     ### Sensory Modalities (VAKOG) {: #theory-2-modalities }
-    * **_V_isual**: Sight, shape, colors, movement (effective for visualizers; useless for aphantasics).
-    * **_A_uditory**: Cadence, vocal tone, ambient drone, motor hum, rhythmic footsteps.
-    * **_K_inesthetic**: Touch, weight/gravity (elevator pull, lead sinkers), textures (smooth cool mahogany banister), pressure, temperature, muscle release.
-    * **_O_lfactory/_G_ustatory**: (clean bath soap, fresh laundry, rain; fruit, sea air).
-    * *Don't forget **memory** and **emotions**!*
+    {{ snippet("snippets/sensory-modalities.md") | indent(4) }}
 
     ### Hypnotic Styles {: #theory-2-styles }
-    * Verbal vs Non-verbal: Tone, cadence, pauses, touch, physical gestures.
-    * Permissive vs Authoritarian: *"You might notice..."* vs *"You will feel..."*
-    * Direct vs Indirect vs Questions vs Puzzles
-    * Imagine vs remember vs pretend vs picture...
+    {{ snippet("snippets/hypnotic-styles.md") | indent(4) }}
 
     ### Tricky Brains {: #theory-2-tricky-brains-list }
-    * **Fawning**: Fakes compliance to "do it right" → Focus on internal phenomena!
-    * **"Analytic"**: Watching internal state (*"Am I under yet?"*) → Confusion; 7±2, count backwards by 3s, etc.
-    * **ADHD**: Gotta keep busy → fascination, higher energy, fractionation. Avoid relaxation!
-    * **Literal**: Trips over vague poetry or social guessing games → Concrete instructions, clear game rules and explicit plans.
-    * **Autism**: Literal. Also, sensory issues. 
-    * **Aphantasic**: Cannot visualize ("picture a staircase" = dark eyelids) → Non-visual modalities (kinesthetic, spatial, auditory, emotional).
-    * **On Guard**: Braces against losing control or vulnerability → High rapport. Permissive, indirect language. Transparency.
-    * **Brat**: Resists direct orders (*"You will sleep"*) → Double binds, playful challenges, and rapid utilization.
+    {{ snippet("snippets/tricky-brains.md") | indent(4) }}
 
 !!! ccard h2 "8. Practice 4: Handshake Interrupt, Fractionation & Triggers (20:30 – 21:00)" {:practice-4-fractionation}
     *Instructor showcase & advanced synthesis of the entire evening.*
@@ -361,12 +306,11 @@ pagination: true
 
     ### Concept {: #encore-concept }
     * **Time Budget**: 5 min discussion, 5 min demo, 10 min game play.
-    * **Cognitive Overload (7 ± 2)**: Working memory bandwidth has a physiological limit. Multi-sensory saturation overloads working memory.
-    * **The Pattern Interrupt**: Attention jams; the snap/drop abruptly collapses all tracks into one single peaceful release.
+
+    {{ snippet("snippets/cognitive-overload.md") | indent(4) }}
+
     * **Tips**:
         * Some people (hi) hate this induction, so if it encounters resistance, recognize why!
-        * **Continuous Flow**: Keep patter moving without long pauses so the subject stays busy.
-        * **Find & Hit the Limit**: When you see confusion set in, execute the drop immediately.
 
     ### Negotiation {: #encore-negotiation }
     * Familiarity & comfort with cognitive disorientation.

@@ -77,7 +77,9 @@ plugins:
       blog_toc: true
       post_url_format: "{slug}"
       archive: false
-  - redirects
+  - redirects:
+      redirect_maps:
+        drafts/speed-trance.md: articles/posts/2026-09-25-speed-trance.md
   - macros
 
 hooks:
