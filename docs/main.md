@@ -15,6 +15,11 @@
 
     Follow [our fetlife group](https://fetlife.com/groups/359152) to stay on top of scheduling & announcements.
 
+!!! ccard "Field Notes & Theory"
+    Explore our guides on hypnotic theory, subject skills, cognitive science, and neurodivergent-friendly hypnosis.
+
+    [![Read Articles](assets/open-page.svg)](articles/index.md){ .md-button .md-button--primary .btn-square title="Read Articles" }
+
 !!! ccard "Attendance Policy"
     Please review our [consent guidelines and community agreements](consent.md) before attending. If you have questions, reach out to an organizer!
 
