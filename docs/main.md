@@ -4,9 +4,7 @@
     with open minds._
 
 !!! ccard "Upcoming Events"
-    --8<-- "events/posts/2026-09-25-speed-trance.md:summary"
-
-    [![View September 25th Event Details & FAQ](assets/open-page.svg)](events/posts/2026-09-25-speed-trance.md){ .md-button .md-button--primary .btn-square title="View September 25th Event Details & FAQ" }
+{{ events(featured=True, indent=4) }}
 
 !!! ccard "Monthly speed trance social"
     Meet people with a shared interest in mind-play!

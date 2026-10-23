@@ -1,7 +1,7 @@
 ---
-title: "What is hypnosis?'"
+title: "What is hypnosis?"
 slug: what-is-hypnosis
-description: ""
+description: "Twelve different psychological phenomena wrapped in a trench coat."
 ---
 
 Hypnosis is twelve different phenomena in a trench coat.

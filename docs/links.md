@@ -1,8 +1,7 @@
 ---
 title: Links
-hide_title: true
+description: Recommended community reading and external resources
 ---
-# Recommended Resources {: #appendix-resources }
 * [`yourinductionsucks.fyi`](https://yourinductionsucks.fyi)
 * [`binauralhistolog.com`](https://binauralhistolog.com)
 * [`mutthypno.com`](https://mutthypno.com)

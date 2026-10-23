@@ -91,9 +91,9 @@ nav:
   - Consent: consent.md
   - Events: events/index.md
   - Articles: articles/index.md
+  - Links: links.md
 
 not_in_nav: |
   main.md
   snippets/*
-  links.md
 

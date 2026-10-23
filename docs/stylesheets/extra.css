@@ -30,10 +30,22 @@
   --md-footer-bg-color--dark: #e2dce9;
 }
 
-/* Typography Overrides */
-h1, h2, h3, .md-header__title, .hero-title {
+/* Typography Overrides:
+   Keep 'Unbounded' only on the top navbar site title;
+   use clean proportional sans-serif for all content & card headings. */
+.md-header__title .md-header__topic:first-child {
   font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   letter-spacing: -0.02em;
+}
+
+h1, h2, h3, h4, .hero-title {
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 {
+  font-weight: 600;
+  color: var(--md-default-fg-color);
 }
 
 code, kbd, pre, .event-time, .badge {
@@ -78,7 +90,7 @@ code, kbd, pre, .event-time, .badge {
     height: 36px;
     border-radius: 50%;
     border: 2px solid #a855f7;
-    box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+    box-shadow: none;
     display: block;
   }
 
@@ -131,16 +143,10 @@ code, kbd, pre, .event-time, .badge {
     width: 62px;
     height: 62px;
     border-radius: 50%;
-    border: 2.5px solid #a855f7;
-    box-shadow: 0 0 18px rgba(168, 85, 247, 0.55);
+    border: 2px solid #a855f7;
+    box-shadow: none;
     display: block;
     object-fit: cover;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .md-header__button.md-logo:hover img {
-    transform: scale(1.06);
-    box-shadow: 0 0 24px rgba(168, 85, 247, 0.75);
   }
 
   /* Column 2, Row 2: Nav Tabs align flush with Title / Breadcrumb */
@@ -190,50 +196,47 @@ code, kbd, pre, .event-time, .badge {
   --ccard-color: #f472b6; /* Wild Rose */
 }
 
-/* Card Container */
+/* Card Container: quiet 1px neutral border + 4px colored left accent, flat neutral background */
 .md-typeset .admonition.ccard,
 .md-typeset details.ccard,
 .md-typeset details.admonition.ccard {
-  border: 1.5px solid var(--ccard-color) !important;
-  border-left-width: 5px !important;
-  border-radius: 12px;
+  border: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.2)) !important;
+  border-left: 4px solid var(--ccard-color) !important;
+  border-radius: 8px;
   margin: 1.5rem 0;
   outline: none !important;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none !important;
 }
 
-/* Dark / Slate theme: Colored jewel-tone backgrounds */
+/* Dark / Slate theme: Flat neutral surface */
 [data-md-color-scheme="slate"] .md-typeset .admonition.ccard,
 [data-md-color-scheme="slate"] .md-typeset details.ccard,
 [data-md-color-scheme="slate"] .md-typeset details.admonition.ccard {
-  background-color: color-mix(in srgb, var(--ccard-color) 12%, #14151f) !important;
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--ccard-color) 18%, transparent);
+  --ccard-border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  box-shadow: none !important;
 }
 
-/* Light / Default theme: Soft pastel tinted backgrounds */
+/* Light / Default theme: Flat neutral surface */
 [data-md-color-scheme="default"] .md-typeset .admonition.ccard,
 [data-md-color-scheme="default"] .md-typeset details.ccard,
 [data-md-color-scheme="default"] .md-typeset details.admonition.ccard {
-  background-color: color-mix(in srgb, var(--ccard-color) 8.5%, #ffffff) !important;
-  box-shadow: 0 4px 14px rgba(35, 32, 41, 0.05), 0 2px 6px color-mix(in srgb, var(--ccard-color) 12%, transparent);
+  --ccard-border-color: rgba(35, 32, 41, 0.12);
+  background-color: #ffffff !important;
+  box-shadow: none !important;
 }
 
-.md-typeset .admonition.ccard:hover,
-.md-typeset details.ccard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ccard-color) 28%, transparent);
-}
-
-/* Card Header */
+/* Card Header: no background fill, subtle neutral bottom divider, clean sans-serif */
 .md-typeset .admonition.ccard > .admonition-title,
 .md-typeset details.admonition.ccard > summary,
 .md-typeset details.ccard > summary {
-  border-left-color: var(--ccard-color) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--ccard-color) 25%, transparent) !important;
-  background-color: color-mix(in srgb, var(--ccard-color) 22%, transparent) !important;
-  padding: 0.55rem 0.9rem !important;
-  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-left-color: transparent !important;
+  border-bottom: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.18)) !important;
+  background-color: transparent !important;
+  margin: 0 -0.6rem !important;
+  padding: 0.65rem 0.6rem !important;
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: -0.01em;
@@ -341,7 +344,7 @@ code, kbd, pre, .event-time, .badge {
 
 /* Card subheadings within ccard */
 .md-typeset .admonition.ccard h3 {
-  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-size: 1.05rem;
   font-weight: 600;
   margin-top: 1.5rem;
@@ -358,7 +361,7 @@ code, kbd, pre, .event-time, .badge {
 }
 
 .md-typeset .admonition.ccard h4 {
-  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-size: 0.95rem;
   font-weight: 600;
   margin-top: 1.1rem;
@@ -368,25 +371,25 @@ code, kbd, pre, .event-time, .badge {
 }
 
 .md-typeset .admonition.ccard.h2 {
-  transition: border-left-width 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: border-left-width 0.2s ease, border-color 0.2s ease;
 }
 
-/* Subtle active card highlight */
+/* Subtle active card highlight (no neon glow) */
 [data-md-color-scheme="slate"] .md-typeset .admonition.ccard.h2.is-current-card {
-  border-left-width: 8px !important;
-  box-shadow: 0 0 25px color-mix(in srgb, var(--ccard-color) 45%, transparent), 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+  border-left-width: 6px !important;
+  box-shadow: none !important;
 }
 
 [data-md-color-scheme="default"] .md-typeset .admonition.ccard.h2.is-current-card {
-  border-left-width: 8px !important;
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ccard-color) 35%, transparent), 0 2px 8px color-mix(in srgb, var(--ccard-color) 20%, transparent) !important;
+  border-left-width: 6px !important;
+  box-shadow: none !important;
 }
 
 /* Patter & Speech Blockquotes within Cards */
 .md-typeset .admonition.ccard blockquote {
   border-left: 3px solid var(--ccard-color) !important;
-  background-color: color-mix(in srgb, var(--ccard-color) 8%, transparent) !important;
-  border-radius: 0 8px 8px 0;
+  background-color: rgba(128, 128, 140, 0.06) !important;
+  border-radius: 0 6px 6px 0;
   padding: 0.6rem 1rem !important;
   margin: 0.75rem 0 !important;
   color: var(--md-default-fg-color);
@@ -394,7 +397,7 @@ code, kbd, pre, .event-time, .badge {
 }
 
 [data-md-color-scheme="slate"] .md-typeset .admonition.ccard blockquote {
-  background-color: color-mix(in srgb, var(--ccard-color) 12%, rgba(255, 255, 255, 0.03)) !important;
+  background-color: rgba(255, 255, 255, 0.03) !important;
 }
 
 /* Numbered & Countdown Lists in Cards */
@@ -418,29 +421,30 @@ code, kbd, pre, .event-time, .badge {
    ============================================================ */
 .md-typeset .admonition.danger.h2,
 .md-typeset .admonition.danger {
-  border: 1.5px solid #e11d48 !important;
-  border-left-width: 5px !important;
-  border-radius: 12px;
+  border: 1px solid rgba(225, 29, 72, 0.25) !important;
+  border-left: 4px solid #e11d48 !important;
+  border-radius: 8px;
   outline: none !important;
   overflow: hidden;
+  box-shadow: none !important;
 }
 
 [data-md-color-scheme="slate"] .md-typeset .admonition.danger {
-  background-color: color-mix(in srgb, #e11d48 14%, #14151f) !important;
-  box-shadow: 0 0 25px rgba(225, 29, 72, 0.25);
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  box-shadow: none !important;
 }
 
 [data-md-color-scheme="default"] .md-typeset .admonition.danger {
-  background-color: #fff1f2 !important;
-  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.15);
+  background-color: #ffffff !important;
+  box-shadow: none !important;
 }
 
 .md-typeset .admonition.danger > .admonition-title {
-  border-left-color: #e11d48 !important;
-  border-bottom: 1px solid rgba(225, 29, 72, 0.3) !important;
-  background-color: rgba(225, 29, 72, 0.25) !important;
+  border-left-color: transparent !important;
+  border-bottom: 1px solid rgba(225, 29, 72, 0.2) !important;
+  background-color: transparent !important;
   color: #e11d48 !important;
-  font-family: 'Unbounded', sans-serif;
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-weight: 700;
 }
 
@@ -452,44 +456,40 @@ code, kbd, pre, .event-time, .badge {
    Right-Aligned & Vertically Centered Action Buttons in Cards
    ============================================================ */
 
-/* Square Icon Button */
+/* Flat / Outlined Square Icon Button */
 .md-typeset .md-button.btn-square {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  min-width: 46px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
   padding: 0;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  border-radius: 8px;
+  background-color: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 50%, transparent) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   line-height: 1;
 }
 
-.md-typeset .md-button.btn-square:hover {
-  transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.5);
-}
-
-/* When within a card, use the card's accent outline color */
-.md-typeset .admonition .md-button.btn-square {
-  background-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 40%, transparent) !important;
-}
-
+.md-typeset .md-button.btn-square:hover,
 .md-typeset .admonition .md-button.btn-square:hover {
-  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 85%, #000) !important;
-  border-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 85%, #000) !important;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 60%, transparent) !important;
-  transform: scale(1.08);
+  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 14%, transparent) !important;
+  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
+  box-shadow: none !important;
+  transform: none;
 }
 
 .md-typeset .md-button.btn-square img {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   display: block;
+  opacity: 0.85;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button.btn-square img {
+  filter: invert(0.8);
 }
 
 /* Desktop & tablet: when a card ends with a button paragraph, float it right and center */
@@ -531,29 +531,32 @@ code, kbd, pre, .event-time, .badge {
 .md-post.md-post--excerpt {
   display: flex !important;
   flex-direction: column !important;
-  border: 1.5px solid var(--ccard-color) !important;
-  border-left-width: 5px !important;
-  border-radius: 12px;
+  border: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.2)) !important;
+  border-left: 4px solid var(--ccard-color) !important;
+  border-radius: 8px;
   margin: 1.5rem 0 2rem;
   padding: 1.25rem 1.5rem !important;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease;
   cursor: pointer;
 }
 
 [data-md-color-scheme="slate"] .md-post.md-post--excerpt {
-  background-color: color-mix(in srgb, var(--ccard-color) 12%, #14151f) !important;
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--ccard-color) 18%, transparent);
+  --ccard-border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  box-shadow: none !important;
 }
 
 [data-md-color-scheme="default"] .md-post.md-post--excerpt {
-  background-color: color-mix(in srgb, var(--ccard-color) 8.5%, #ffffff) !important;
-  box-shadow: 0 4px 14px rgba(35, 32, 41, 0.05), 0 2px 6px color-mix(in srgb, var(--ccard-color) 12%, transparent);
+  --ccard-border-color: rgba(35, 32, 41, 0.12);
+  background-color: #ffffff !important;
+  box-shadow: none !important;
 }
 
 .md-post.md-post--excerpt:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ccard-color) 28%, transparent);
+  transform: none;
+  box-shadow: none !important;
 }
 
 /* Title and content lead the card */
@@ -594,7 +597,7 @@ code, kbd, pre, .event-time, .badge {
 
 /* Event Card Title */
 .md-post.md-post--excerpt .md-post__content > h2 {
-  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   font-weight: 600;
   font-size: 1.25rem !important;
   margin: 0.25rem 0 0.75rem !important;
@@ -602,7 +605,7 @@ code, kbd, pre, .event-time, .badge {
 }
 
 .md-post.md-post--excerpt .md-post__content > h2 a.toclink {
-  color: var(--ccard-color) !important;
+  color: var(--md-default-fg-color) !important;
   text-decoration: none;
   transition: opacity 0.2s ease;
 }
@@ -639,15 +642,15 @@ code, kbd, pre, .event-time, .badge {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 46px !important;
-  height: 46px !important;
-  min-width: 46px !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
   padding: 0 !important;
-  border-radius: 10px !important;
-  background-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 40%, transparent) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+  border-radius: 8px !important;
+  background-color: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 50%, transparent) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
   font-size: 0 !important;
   color: transparent !important;
   line-height: 1 !important;
@@ -657,20 +660,25 @@ code, kbd, pre, .event-time, .badge {
 .md-post.md-post--excerpt .md-post__action a::before {
   content: "";
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background-image: url("../assets/open-page.svg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+  opacity: 0.85;
+}
+
+[data-md-color-scheme="default"] .md-post.md-post--excerpt .md-post__action a::before {
+  filter: invert(0.8);
 }
 
 .md-post.md-post--excerpt:hover .md-post__action a,
 .md-post.md-post--excerpt .md-post__action a:hover {
-  transform: scale(1.08) !important;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 60%, transparent) !important;
-  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 85%, #000) !important;
-  border-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 85%, #000) !important;
+  transform: none !important;
+  box-shadow: none !important;
+  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 14%, transparent) !important;
+  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
 }
 
 /* Also support explicit side-by-side flex split container if ever used */

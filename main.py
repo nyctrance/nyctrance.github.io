@@ -4,7 +4,41 @@ Provides programmatic snippet inclusion, card binding, and heading generation.
 """
 
 from pathlib import Path
+import re
 import yaml
+
+
+def on_pre_page_macros(env):
+    """
+    Pre-expands `--8<--` includes before macros run so any macros
+    inside included files (e.g. main.md inside index.md) are executed.
+    """
+    if "--8<--" in env.markdown:
+        docs_dir = Path(env.project_dir) / "docs"
+
+        def repl(match):
+            snippet_ref = match.group(1).strip("\"' ")
+            # Handle possible section suffix like :summary
+            if ":" in snippet_ref:
+                file_part, section_part = snippet_ref.split(":", 1)
+            else:
+                file_part, section_part = snippet_ref, None
+
+            target = docs_dir / file_part
+            if not target.is_file():
+                target = Path(env.project_dir) / file_part
+
+            if target.is_file():
+                text = target.read_text(encoding="utf-8")
+                if section_part:
+                    start_marker = f"<!-- --8<-- [start:{section_part}] -->"
+                    end_marker = f"<!-- --8<-- [end:{section_part}] -->"
+                    if start_marker in text and end_marker in text:
+                        return text.split(start_marker)[1].split(end_marker)[0].strip()
+                return text
+            return match.group(0)
+
+        env.markdown = re.sub(r'--8<--\s+["\']?([^"\']+)["\']?', repl, env.markdown)
 
 
 def define_env(env):
@@ -164,3 +198,96 @@ def define_env(env):
 
         indented_body = "\n".join(pad + line if line.strip() else "" for line in clean_body.splitlines())
         return f"{header_line}{desc_part}{indented_body}\n"
+
+    @env.macro
+    def events(
+        featured: bool = True,
+        category: str = None,
+        tag: str = None,
+        limit: int = None,
+        indent: int = 0,
+        empty_text: str = None,
+    ) -> str:
+        """
+        Queries and embeds a feed of events from docs/events/posts/.
+        By default, matches events marked with `featured: true` in their frontmatter.
+        """
+        docs_dir = Path(env.project_dir) / "docs"
+        events_dir = docs_dir / "events" / "posts"
+
+        matched = []
+        if events_dir.is_dir():
+            for post_file in sorted(events_dir.glob("*.md")):
+                content = post_file.read_text(encoding="utf-8")
+                if not content.startswith("---"):
+                    continue
+                parts = content.split("---", 2)
+                if len(parts) < 3:
+                    continue
+                meta = yaml.safe_load(parts[1]) or {}
+                if meta.get("draft"):
+                    continue
+
+                if featured is not None:
+                    is_feat = bool(meta.get("featured") is True)
+                    if is_feat != featured:
+                        continue
+
+                if category is not None:
+                    cats = meta.get("categories", [])
+                    if category not in cats:
+                        continue
+
+                if tag is not None:
+                    tags = meta.get("tags", [])
+                    if tag not in tags:
+                        continue
+
+                matched.append((meta, parts[2], post_file))
+
+        if not matched:
+            msg = empty_text or (
+                "_No upcoming events currently scheduled._\n\n"
+                "Follow [our FetLife group](https://fetlife.com/groups/359152) or check the "
+                "[Events archive](events/index.md) for announcements."
+            )
+            if indent > 0:
+                pad = " " * indent
+                return "\n".join(pad + line if line.strip() else "" for line in msg.splitlines())
+            return msg
+
+        matched.sort(key=lambda item: str(item[0].get("date", "")), reverse=False)
+
+        if limit is not None:
+            matched = matched[:limit]
+
+        output_blocks = []
+        for meta, body, post_file in matched:
+            title = meta.get("title", "Event")
+            rel_url = f"events/posts/{post_file.name}"
+
+            summary = ""
+            if "<!-- --8<-- [start:summary] -->" in body and "<!-- --8<-- [end:summary] -->" in body:
+                summary = body.split("<!-- --8<-- [start:summary] -->")[1].split("<!-- --8<-- [end:summary] -->")[0].strip()
+            elif "<!-- more -->" in body:
+                summary = body.split("<!-- more -->")[0].strip()
+            elif meta.get("description"):
+                summary = str(meta["description"]).strip()
+
+            button = f'[![View {title} Details & FAQ](assets/open-page.svg)]({rel_url}){{ .md-button .md-button--primary .btn-square title="View {title} Details & FAQ" }}'
+
+            block_parts = []
+            if len(matched) > 1:
+                block_parts.append(f"### {title}")
+            if summary:
+                block_parts.append(summary)
+            block_parts.append(button)
+
+            output_blocks.append("\n\n".join(block_parts))
+
+        result = "\n\n---\n\n".join(output_blocks)
+        if indent > 0:
+            pad = " " * indent
+            return "\n".join(pad + line if line.strip() else "" for line in result.splitlines())
+        return result
+
