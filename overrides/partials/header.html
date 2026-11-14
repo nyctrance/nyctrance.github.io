@@ -1,84 +1,72 @@
 {#-
-  Custom header override to make breadcrumbs and site title clickable links
+  Obsidian Filament header:
+  - Always-visible brand + clickable breadcrumb trail (no hamburger drawer)
+  - Always-visible primary navigation (Home, Events, Notes, Consent, Links),
+    dropping cleanly to Row 2 below 820px before colliding with brand/actions
+  - Search modal trigger + Dark/Light palette toggle
 -#}
-{% set class = "md-header" %}
-{% if "navigation.tabs.sticky" in features %}
-  {% set class = class ~ " md-header--shadow md-header--lifted" %}
-{% elif "navigation.tabs" not in features %}
-  {% set class = class ~ " md-header--shadow" %}
-{% endif %}
-<header class="{{ class }}" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
-      {% include "partials/logo.html" %}
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      {% set icon = config.theme.icon.menu or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="md-header__topic-link" title="{{ config.site_name }}">
-            <span class="md-ellipsis">
-              {{ config.site_name }}
-            </span>
-          </a>
-        </div>
-        {% for ancestor in page.ancestors | reverse %}
-          {% if ancestor != nav.homepage %}
-            <div class="md-header__topic">
-              <a href="{{ ancestor.url | url }}" class="md-header__topic-link" title="{{ ancestor.title }}">
-                <span class="md-ellipsis">
+<header class="md-header obsidian-header" data-md-component="header">
+  <div class="md-header__inner obsidian-header__inner md-grid">
+    <div class="obsidian-brand">
+      <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="obsidian-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+        {% include "partials/logo.html" %}
+      </a>
+      <nav class="obsidian-breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="obsidian-brand__title">
+          {{ config.site_name }}
+        </a>
+        {% if page and not page.is_homepage %}
+          {% if page.parent and page.parent.url %}
+            <span class="obsidian-crumb-sep" aria-hidden="true">›</span>
+            <a href="{{ page.parent.url | url }}" class="obsidian-brand__crumb">
+              {{ page.parent.title }}
+            </a>
+          {% else %}
+            {% for ancestor in page.ancestors | reverse %}
+              {% if ancestor != nav.homepage and ancestor.url %}
+                <span class="obsidian-crumb-sep" aria-hidden="true">›</span>
+                <a href="{{ ancestor.url | url }}" class="obsidian-brand__crumb">
                   {{ ancestor.title }}
-                </span>
-              </a>
-            </div>
-          {% endif %}
-        {% endfor %}
-        <div class="md-header__topic" data-md-component="header-topic">
-          <a href="{{ page.url | url }}" class="md-header__topic-link" title="{% if page.meta and page.meta.title %}{{ page.meta.title }}{% else %}{{ page.title }}{% endif %}">
-            <span class="md-ellipsis">
-              {% if page.meta and page.meta.title %}
-                {{ page.meta.title }}
-              {% else %}
-                {{ page.title }}
+                </a>
               {% endif %}
-            </span>
-          </a>
-        </div>
-      </div>
+            {% endfor %}
+            <span class="obsidian-crumb-sep" aria-hidden="true">›</span>
+            <a href="{{ page.url | url }}" class="obsidian-brand__crumb" aria-current="page">
+              {% if page.meta and page.meta.title %}{{ page.meta.title }}{% else %}{{ page.title }}{% endif %}
+            </a>
+          {% endif %}
+        {% endif %}
+      </nav>
     </div>
-    {% if config.theme.palette %}
-      {% if not config.theme.palette is mapping %}
-        {% include "partials/palette.html" %}
+
+    {% if nav %}
+      <nav class="obsidian-nav" aria-label="Primary">
+        {% for nav_item in nav %}
+          {% set is_active = nav_item.active or (page and page.parent and page.parent.url == nav_item.url) %}
+          <a href="{{ nav_item.url | url }}" class="obsidian-nav__link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
+            {{ nav_item.title }}
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
+    <div class="obsidian-actions">
+      {% if "material/search" in config.plugins %}
+        {% set search = config.plugins["material/search"] | attr("config") %}
+        {% if search.enabled %}
+          <label class="md-header__button md-icon obsidian-icon-btn" for="__search" title="Search" aria-label="Search">
+            {% set icon = config.theme.icon.search or "material/magnify" %}
+            {% include ".icons/" ~ icon ~ ".svg" %}
+          </label>
+          {% include "partials/search.html" %}
+        {% endif %}
       {% endif %}
-    {% endif %}
-    {% if not config.theme.palette is mapping %}
-      {% include "partials/javascripts/palette.html" %}
-    {% endif %}
-    {% if config.extra.alternate %}
-      {% include "partials/alternate.html" %}
-    {% endif %}
-    {% if "material/search" in config.plugins %}
-      {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled %}
-        <label class="md-header__button md-icon" for="__search">
-          {% set icon = config.theme.icon.search or "material/magnify" %}
-          {% include ".icons/" ~ icon ~ ".svg" %}
-        </label>
-        {% include "partials/search.html" %}
+      {% if config.theme.palette %}
+        {% if not config.theme.palette is mapping %}
+          {% include "partials/palette.html" %}
+          {% include "partials/javascripts/palette.html" %}
+        {% endif %}
       {% endif %}
-    {% endif %}
-    {% if config.repo_url %}
-      <div class="md-header__source">
-        {% include "partials/source.html" %}
-      </div>
-    {% endif %}
-  </nav>
-  {% if "navigation.tabs.sticky" in features %}
-    {% if "navigation.tabs" in features %}
-      {% include "partials/tabs.html" %}
-    {% endif %}
-  {% endif %}
+    </div>
+  </div>
 </header>

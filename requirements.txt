@@ -1,4 +1,3 @@
 mkdocs-material>=9.5.0
-git+https://github.com/nyctrance/markdown-admonition-headings.git
+git+https://github.com/nyctrance/markdown-heading-cards.git
 mkdocs-redirects
-mkdocs-macros-plugin

@@ -1,796 +1,1035 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@600;700;800;900&display=swap');
+/* ==========================================================================
+   NYC Trance — Obsidian Filament Theme
+   Minimalist nocturnal dark-vaporwave palette + optional soft-alabaster light
+   ========================================================================== */
 
-/* ============================================================
-   Day / Light Theme Palette Overrides
-   Replaces stark 100% white with a gentle, glare-free
-   lavender-pearl / alabaster canvas that complements our purple branding.
-   ============================================================ */
+:root {
+  color-scheme: dark light;
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --md-text-font-family: var(--font-body);
+  --md-code-font-family: var(--font-mono);
+
+  /* Card Indentation Escape Hatch Default */
+  --hcard-indent: clamp(1rem, 3.6vw, 1.85rem);
+
+  /* Gradient Color-Space Progressive Enhancement */
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Theme Tokens — Default Dark ("slate") & Optional Light ("default")
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+
+  --bg-canvas: #08070d;
+  --bg-header: rgba(8, 7, 13, 0.86);
+  --surface-h2: #110f1b;
+  --surface-h3: #0d0c15;
+  --surface-elevated: #171425;
+
+  --text-strong: #f4f2ff;
+  --text-primary: #dedaf0;
+  --text-muted: #9b93b8;
+  --text-faint: #6f688a;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-faint: rgba(255, 255, 255, 0.055);
+  --border-strong: rgba(182, 92, 255, 0.34);
+
+  /* Jewel-Neon Filaments */
+  --jewel-amethyst: #b65cff;
+  --jewel-cyan: #19d4c6;
+  --jewel-orchid: #f44b9b;
+  --jewel-indigo: #7282ff;
+  --jewel-crimson: #ff2e63;
+
+  --link-color: #c884ff;
+  --link-hover: #52ebe0;
+
+  --glow-top: rgba(182, 92, 255, 0.09);
+  --glow-bottom: rgba(25, 212, 198, 0.06);
+  --shadow-card: 0 10px 28px -18px rgba(0, 0, 0, 0.75);
+
+  /* Sync Material for MkDocs core variables (search modal, code, tooltips) */
+  --md-default-bg-color: var(--bg-canvas);
+  --md-default-bg-color--light: var(--surface-h2);
+  --md-default-fg-color: var(--text-primary);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: var(--text-faint);
+  --md-primary-fg-color: var(--bg-canvas);
+  --md-primary-bg-color: var(--text-strong);
+  --md-accent-fg-color: var(--jewel-cyan);
+  --md-typeset-color: var(--text-primary);
+  --md-typeset-a-color: var(--link-color);
+  --md-code-bg-color: #161324;
+  --md-code-fg-color: #ebe6ff;
+
+  accent-color: var(--jewel-amethyst);
+  scrollbar-width: thin;
+  scrollbar-color: #352f4d #0b0912;
+}
+
 [data-md-color-scheme="default"] {
-  /* Canvas backgrounds */
-  --md-default-bg-color: #f6f4f8;          /* Soft pearl-lavender canvas */
-  --md-default-bg-color--light: #eeeaf2;   /* Secondary containers / code */
-  --md-default-bg-color--lighter: #f3f0f6;
-  --md-default-bg-color--lightest: #faf9fb;
+  color-scheme: light;
 
-  /* Typography: deep plum-charcoal text instead of harsh #000 */
-  --md-default-fg-color: #232029;
-  --md-default-fg-color--light: #5e586a;
-  --md-default-fg-color--lighter: #8e879c;
-  --md-default-fg-color--lightest: #dedae4;
+  --bg-canvas: #f7f6fb;
+  --bg-header: rgba(247, 246, 251, 0.9);
+  --surface-h2: #ffffff;
+  --surface-h3: #f1eff8;
+  --surface-elevated: #eae6f5;
 
-  /* Code blocks & badges */
-  --md-code-bg-color: #ece8f1;
-  --md-code-fg-color: #2e2838;
+  --text-strong: #171426;
+  --text-primary: #29243d;
+  --text-muted: #5b5375;
+  --text-faint: #7a7296;
 
-  /* Link color */
-  --md-typeset-a-color: #7e22ce;
+  --border-subtle: rgba(28, 22, 53, 0.1);
+  --border-faint: rgba(28, 22, 53, 0.07);
+  --border-strong: rgba(132, 41, 214, 0.35);
 
-  /* Footer */
-  --md-footer-bg-color: #ece8f2;
-  --md-footer-bg-color--dark: #e2dce9;
+  --jewel-amethyst: #8429d6;
+  --jewel-cyan: #0b8a80;
+  --jewel-orchid: #c82273;
+  --jewel-indigo: #4353d8;
+  --jewel-crimson: #d91b4c;
+
+  --link-color: #7721c7;
+  --link-hover: #0b8a80;
+
+  --glow-top: rgba(132, 41, 214, 0.05);
+  --glow-bottom: rgba(11, 138, 128, 0.04);
+  --shadow-card: 0 8px 22px -14px rgba(23, 20, 38, 0.12);
+
+  --md-default-bg-color: var(--bg-canvas);
+  --md-default-bg-color--light: var(--surface-h2);
+  --md-default-fg-color: var(--text-primary);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: var(--text-faint);
+  --md-primary-fg-color: var(--bg-canvas);
+  --md-primary-bg-color: var(--text-strong);
+  --md-accent-fg-color: var(--jewel-amethyst);
+  --md-typeset-color: var(--text-primary);
+  --md-typeset-a-color: var(--link-color);
+  --md-code-bg-color: #ece9f6;
+  --md-code-fg-color: #241d3b;
+
+  accent-color: var(--jewel-amethyst);
+  scrollbar-width: thin;
+  scrollbar-color: #b8b0d1 #efedf7;
 }
 
-/* Typography Overrides:
-   Keep 'Unbounded' only on the top navbar site title;
-   use clean proportional sans-serif for all content & card headings. */
-.md-header__title .md-header__topic:first-child {
-  font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: -0.02em;
+::selection {
+  background: color-mix(in oklab, var(--jewel-amethyst) 34%, transparent);
+  color: var(--text-strong);
 }
 
-h1, h2, h3, h4, .hero-title {
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  letter-spacing: -0.01em;
+/* --------------------------------------------------------------------------
+   2. Canvas, Focus Accessibility & Visually-Stable Typography
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-padding-block-start: 5.25rem;
 }
 
-.md-typeset h1 {
-  font-weight: 600;
-  color: var(--md-default-fg-color);
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 36rem at 50% -8rem, var(--glow-top), transparent 72%),
+    radial-gradient(ellipse 60% 28rem at 80% 100%, var(--glow-bottom), transparent 75%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size-adjust: from-font;
 }
 
-code, kbd, pre, .event-time, .badge {
-  font-family: 'Space Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+:is(a, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--jewel-amethyst);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* Subtitle element automatically injected below page/post titles */
-.subtitle {
-  margin-bottom: 1.5rem;
-  font-size: 1.05rem;
-  opacity: 0.85;
-}
-
-/* ============================================================
-   Navbar Logo & Joined 2-Column Tabular Layout
-   ============================================================ */
-
-/* Drawer Mode (< 76.25em): Single compact row with Hamburger left of Logo */
-@media screen and (max-width: 76.234375em) {
-  .md-header__inner {
-    padding-left: 0.4rem !important;
-  }
-
-  /* Order 1: Hamburger button on the far left */
-  .md-header__button[for="__drawer"] {
-    order: 1 !important;
-    margin-right: 0.15rem !important;
-  }
-
-  /* Order 2: Logo to the right of Hamburger */
-  .md-header__button.md-logo {
-    order: 2 !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    margin: 0 0.45rem 0 0.1rem !important;
-    padding: 0 !important;
-  }
-
-  .md-header__button.md-logo img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid #a855f7;
-    box-shadow: none;
-    display: block;
-  }
-
-  /* Order 3: Site title & breadcrumb (fills middle space) */
-  .md-header__title {
-    order: 3 !important;
-    flex-grow: 1 !important;
-  }
-
-  /* Order 4: Day/Night palette toggle (on right) */
-  .md-header__option {
-    order: 4 !important;
-  }
-
-  /* Order 5: Search button and Search input box (on right) */
-  .md-header__button[for="__search"],
-  .md-search {
-    order: 5 !important;
-  }
-
-  /* Order 6: GitHub repository source (on right) */
-  .md-header__source {
-    order: 6 !important;
-  }
-}
-
-/* Desktop Header (>= 76.25em): Joined 2-Column Tabular Layout */
-@media screen and (min-width: 76.25em) {
-  /* Header inner: relative container with left padding for logo column */
-  .md-header__inner {
-    position: relative;
-    padding-left: 80px !important;
-  }
-
-  /* Column 1: Big circular spiral logo spanning across both rows */
-  .md-header__button.md-logo {
-    position: absolute;
-    left: 0.6rem;
-    top: 48px;
-    transform: translateY(-50%);
-    width: 62px;
-    height: 62px;
-    margin: 0;
-    padding: 0;
-    z-index: 10;
-    display: block !important;
-  }
-
-  .md-header__button.md-logo img {
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    border: 2px solid #a855f7;
-    box-shadow: none;
-    display: block;
-    object-fit: cover;
-  }
-
-  /* Column 2, Row 2: Nav Tabs align flush with Title / Breadcrumb */
-  .md-tabs > .md-grid {
-    padding-left: 80px !important;
-  }
-}
-
-/* ============================================================
-   Home Page Hero Subtitle Card
-   ============================================================ */
-.md-typeset .admonition.ccard:not(:has(> .admonition-title)) {
-  padding: 1.15rem 1.5rem !important;
-}
-
-.md-typeset .subtitle {
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  margin: 0 !important;
-  color: var(--md-default-fg-color);
-}
-
-/* ============================================================
-   Round-Robin Admonition Cards (!!! ccard)
-   ============================================================ */
-
-/* 5-Color Palette cycle for .admonition.ccard and details.ccard */
-.md-typeset :is(.admonition.ccard, details.ccard, details.admonition.ccard):nth-child(5n + 1 of .admonition.ccard) {
-  --ccard-color: #a855f7; /* Hypnotic Purple */
-}
-
-.md-typeset :is(.admonition.ccard, details.ccard, details.admonition.ccard):nth-child(5n + 2 of .admonition.ccard) {
-  --ccard-color: #f59e0b; /* Honey Amber */
-}
-
-.md-typeset :is(.admonition.ccard, details.ccard, details.admonition.ccard):nth-child(5n + 3 of .admonition.ccard) {
-  --ccard-color: #818cf8; /* Electric Iris */
-}
-
-.md-typeset :is(.admonition.ccard, details.ccard, details.admonition.ccard):nth-child(5n + 4 of .admonition.ccard) {
-  --ccard-color: #2dd4bf; /* Soft Mint */
-}
-
-.md-typeset :is(.admonition.ccard, details.ccard, details.admonition.ccard):nth-child(5n + 5 of .admonition.ccard) {
-  --ccard-color: #f472b6; /* Wild Rose */
-}
-
-/* Card Container: quiet 1px neutral border + 4px colored left accent, flat neutral background */
-.md-typeset .admonition.ccard,
-.md-typeset details.ccard,
-.md-typeset details.admonition.ccard {
-  border: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.2)) !important;
-  border-left: 4px solid var(--ccard-color) !important;
-  border-radius: 8px;
-  margin: 1.5rem 0;
-  outline: none !important;
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  box-shadow: none !important;
-}
-
-/* Dark / Slate theme: Flat neutral surface */
-[data-md-color-scheme="slate"] .md-typeset .admonition.ccard,
-[data-md-color-scheme="slate"] .md-typeset details.ccard,
-[data-md-color-scheme="slate"] .md-typeset details.admonition.ccard {
-  --ccard-border-color: rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.02) !important;
-  box-shadow: none !important;
-}
-
-/* Light / Default theme: Flat neutral surface */
-[data-md-color-scheme="default"] .md-typeset .admonition.ccard,
-[data-md-color-scheme="default"] .md-typeset details.ccard,
-[data-md-color-scheme="default"] .md-typeset details.admonition.ccard {
-  --ccard-border-color: rgba(35, 32, 41, 0.12);
-  background-color: #ffffff !important;
-  box-shadow: none !important;
-}
-
-/* Card Header: no background fill, subtle neutral bottom divider, clean sans-serif */
-.md-typeset .admonition.ccard > .admonition-title,
-.md-typeset details.admonition.ccard > summary,
-.md-typeset details.ccard > summary {
-  border-left-color: transparent !important;
-  border-bottom: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.18)) !important;
-  background-color: transparent !important;
-  margin: 0 -0.6rem !important;
-  padding: 0.65rem 0.6rem !important;
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-weight: 600;
-  font-size: 1.15rem;
-  letter-spacing: -0.01em;
-}
-
-/* Heading reset inside details summary */
-.md-typeset details.ccard > summary > :is(h1, h2, h3, h4, h5, h6) {
-  display: inline;
-  font-size: inherit;
-  font-family: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-}
-
-/* Description styling when folded under description */
-.md-typeset details.ccard .ccard-desc-line {
-  display: block;
-  font-family: var(--md-text-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-weight: 400;
-  font-style: italic;
-  font-size: 0.92rem;
-  opacity: 0.85;
-  margin-top: 0.25rem;
-  line-height: 1.4;
-}
-
-/* Borderless read-more toggle inside cards (fold="readmore") */
-.md-typeset .admonition.ccard details.readmore {
-  border: none !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0.6rem 0 0 0 !important;
-}
-
-.md-typeset .admonition.ccard details.readmore > summary {
-  background: transparent !important;
-  border: none !important;
-  padding: 0.25rem 0 !important;
-  color: var(--ccard-color) !important;
-  font-family: 'Space Mono', monospace, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex !important;
-  align-items: center;
-  user-select: none;
-}
-
-.md-typeset .admonition.ccard details.readmore > summary:hover {
-  text-decoration: underline;
-  opacity: 0.9;
-}
-
-.md-typeset .admonition.ccard details.readmore > :not(summary) {
-  margin-top: 0.5rem;
-}
-
-/* Omit default Material "pencil in a circle" icon for ccard */
-.md-typeset .admonition.ccard > .admonition-title::before,
-.md-typeset details.admonition.ccard > summary::before,
-.md-typeset details.ccard > summary::before {
-  display: none !important;
-}
-
-/* ============================================================
-   Card Pagination & Reading Deck Mode
-   ============================================================ */
-
-.md-typeset .admonition.ccard > .admonition-title {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 0.5rem !important;
-}
-
-/* Right-floated unobtrusive pagination badge */
-.card-pagination-badge {
-  font-family: 'Space Mono', SFMono-Regular, Menlo, Monaco, monospace;
-  font-size: 0.8rem;
-  font-weight: 500;
-  opacity: 0.65;
-  margin-left: auto;
-  letter-spacing: 0.05em;
+  clip-path: inset(50%);
   white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-  order: 10;
+  border: 0;
 }
 
-/* Precise scroll alignment for all headings matching sticky header heights */
-:is(h1, h2, h3, h4, h5, h6, .admonition-title) {
-  scroll-margin-top: 48px;
+/* --------------------------------------------------------------------------
+   3. Obsidian Filament Header (Always-Visible Nav, Zero Hamburger Menu)
+   -------------------------------------------------------------------------- */
+
+.obsidian-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  block-size: auto;
+  background: var(--bg-header);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--border-subtle);
+  box-shadow: none;
+  color: var(--text-strong);
 }
 
-@media screen and (min-width: 76.25em) {
-  :is(h1, h2, h3, h4, h5, h6, .admonition-title) {
-    scroll-margin-top: 96px;
-  }
+.obsidian-header__inner.md-grid {
+  max-inline-size: 67.5rem;
+  margin-inline: auto;
+  padding-block: 0.55rem;
+  padding-inline: clamp(1rem, 3vw, 1.75rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1.35rem;
+  min-block-size: 3.35rem;
 }
 
-/* Card subheadings within ccard */
-.md-typeset .admonition.ccard h3 {
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  padding-top: 0.85rem;
-  border-top: 1px dashed color-mix(in srgb, var(--ccard-color) 30%, transparent);
-  letter-spacing: -0.01em;
+.obsidian-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-inline-size: 0;
 }
 
-.md-typeset .admonition.ccard h3:first-of-type {
-  margin-top: 0.75rem;
-  padding-top: 0;
-  border-top: none;
-}
-
-.md-typeset .admonition.ccard h4 {
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-top: 1.1rem;
-  margin-bottom: 0.35rem;
-  color: var(--md-default-fg-color);
-  letter-spacing: -0.01em;
-}
-
-.md-typeset .admonition.ccard.h2 {
-  transition: border-left-width 0.2s ease, border-color 0.2s ease;
-}
-
-/* Subtle active card highlight (no neon glow) */
-[data-md-color-scheme="slate"] .md-typeset .admonition.ccard.h2.is-current-card {
-  border-left-width: 6px !important;
-  box-shadow: none !important;
-}
-
-[data-md-color-scheme="default"] .md-typeset .admonition.ccard.h2.is-current-card {
-  border-left-width: 6px !important;
-  box-shadow: none !important;
-}
-
-/* Patter & Speech Blockquotes within Cards */
-.md-typeset .admonition.ccard blockquote {
-  border-left: 3px solid var(--ccard-color) !important;
-  background-color: rgba(128, 128, 140, 0.06) !important;
-  border-radius: 0 6px 6px 0;
-  padding: 0.6rem 1rem !important;
-  margin: 0.75rem 0 !important;
-  color: var(--md-default-fg-color);
-  font-style: italic;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .admonition.ccard blockquote {
-  background-color: rgba(255, 255, 255, 0.03) !important;
-}
-
-/* Numbered & Countdown Lists in Cards */
-.md-typeset .admonition.ccard ol,
-.md-typeset .admonition.ccard ul ol {
-  list-style-type: decimal !important;
-}
-
-.md-typeset ol.countdown-list {
-  list-style-type: decimal !important;
-  margin: 0.6rem 0 0.6rem 1.6rem !important;
-  padding: 0 !important;
-}
-
-.md-typeset ol.countdown-list li {
-  margin-bottom: 0.35rem;
-}
-
-/* ============================================================
-   The Dedicated Red Section Card (Or Else What?)
-   ============================================================ */
-.md-typeset .admonition.danger.h2,
-.md-typeset .admonition.danger {
-  border: 1px solid rgba(225, 29, 72, 0.25) !important;
-  border-left: 4px solid #e11d48 !important;
-  border-radius: 8px;
-  outline: none !important;
-  overflow: hidden;
-  box-shadow: none !important;
-}
-
-[data-md-color-scheme="slate"] .md-typeset .admonition.danger {
-  background-color: rgba(255, 255, 255, 0.02) !important;
-  box-shadow: none !important;
-}
-
-[data-md-color-scheme="default"] .md-typeset .admonition.danger {
-  background-color: #ffffff !important;
-  box-shadow: none !important;
-}
-
-.md-typeset .admonition.danger > .admonition-title {
-  border-left-color: transparent !important;
-  border-bottom: 1px solid rgba(225, 29, 72, 0.2) !important;
-  background-color: transparent !important;
-  color: #e11d48 !important;
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-weight: 700;
-}
-
-.md-typeset .admonition.danger > .admonition-title::before {
-  background-color: #e11d48 !important;
-}
-
-/* ============================================================
-   Right-Aligned & Vertically Centered Action Buttons in Cards
-   ============================================================ */
-
-/* Flat / Outlined Square Icon Button */
-.md-typeset .md-button.btn-square {
+.obsidian-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  padding: 0;
-  border-radius: 8px;
-  background-color: transparent !important;
-  border: 1px solid color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 50%, transparent) !important;
-  box-shadow: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-  line-height: 1;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.md-typeset .md-button.btn-square:hover,
-.md-typeset .admonition .md-button.btn-square:hover {
-  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 14%, transparent) !important;
-  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-  box-shadow: none !important;
-  transform: none;
+.obsidian-logo:hover {
+  transform: scale(1.05);
+  border-color: var(--jewel-amethyst);
 }
 
-.md-typeset .md-button.btn-square img {
-  width: 20px;
-  height: 20px;
+.obsidian-logo img,
+.obsidian-logo svg {
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
   display: block;
-  opacity: 0.85;
 }
 
-[data-md-color-scheme="default"] .md-typeset .md-button.btn-square img {
-  filter: invert(0.8);
+.obsidian-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-inline-size: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  line-height: 1.2;
 }
 
-/* Desktop & tablet: when a card ends with a button paragraph, float it right and center */
-@media (min-width: 550px) {
-  .md-typeset .admonition:has(> p:last-child > .md-button) {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    column-gap: 1.5rem;
-  }
-
-  .md-typeset .admonition:has(> p:last-child > .md-button) > .admonition-title {
-    grid-column: 1 / -1;
-  }
-
-  .md-typeset .admonition:has(> p:last-child > .md-button) > p:last-child:has(> .md-button) {
-    grid-column: 2;
-    grid-row: 2 / span 10;
-    align-self: center;
-    justify-self: end;
-    margin: 0 0.5rem 0 0;
-  }
+.obsidian-brand__title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-/* ============================================================
-   Event Feed Post Cards (.md-post--excerpt)
-   Presents event excerpts as interactive round-robin cards
-   with a right-aligned square open-page action button.
-   ============================================================ */
+.obsidian-brand__title:hover {
+  color: var(--jewel-cyan);
+}
 
-/* 5-Color cycle for event cards */
-.md-post.md-post--excerpt:nth-child(5n + 1) { --ccard-color: #a855f7; }
-.md-post.md-post--excerpt:nth-child(5n + 2) { --ccard-color: #f59e0b; }
-.md-post.md-post--excerpt:nth-child(5n + 3) { --ccard-color: #818cf8; }
-.md-post.md-post--excerpt:nth-child(5n + 4) { --ccard-color: #2dd4bf; }
-.md-post.md-post--excerpt:nth-child(5n + 5) { --ccard-color: #f472b6; }
+.obsidian-crumb-sep {
+  color: var(--text-faint);
+  font-weight: 400;
+  user-select: none;
+}
 
-/* Event Card Container */
-.md-post.md-post--excerpt {
-  display: flex !important;
-  flex-direction: column !important;
-  border: 1px solid var(--ccard-border-color, rgba(128, 128, 140, 0.2)) !important;
-  border-left: 4px solid var(--ccard-color) !important;
-  border-radius: 8px;
-  margin: 1.5rem 0 2rem;
-  padding: 1.25rem 1.5rem !important;
+.obsidian-brand__crumb {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.obsidian-brand__crumb:hover {
+  color: var(--text-strong);
+}
+
+.obsidian-nav {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2vw, 1.45rem);
+  font-family: var(--font-display);
+}
+
+.obsidian-nav__link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding-block: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.16s ease;
+  white-space: nowrap;
+}
+
+.obsidian-nav__link:hover {
+  color: var(--text-strong);
+}
+
+.obsidian-nav__link.is-active {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.obsidian-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -0.15rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg var(--in-oklab),
+    var(--jewel-amethyst),
+    var(--jewel-cyan)
+  );
+}
+
+.obsidian-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.obsidian-actions .md-header__button {
+  margin: 0;
+  padding: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  color: var(--text-muted);
+  background: color-mix(in oklab, var(--surface-h2) 65%, transparent);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.obsidian-actions .md-header__button:hover {
+  color: var(--text-strong);
+  border-color: var(--jewel-amethyst);
+}
+
+.obsidian-actions .md-header__button svg {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  fill: currentColor;
+}
+
+/* Keep Material's inactive palette form label hidden */
+.obsidian-actions .md-header__option input + label[hidden] {
+  display: none;
+}
+
+/* Desktop (>= 60em): hide mobile search trigger and theme the inline search pill */
+@media (min-width: 60em) {
+  .obsidian-actions > label[for="__search"] {
+    display: none;
+  }
+
+  .obsidian-actions .md-search {
+    padding-block: 0;
+  }
+
+  .obsidian-actions .md-search__inner {
+    inline-size: 9.5rem;
+  }
+
+  .obsidian-actions .md-search:not([data-md-state="active"]) .md-search__form {
+    block-size: 2rem;
+    border-radius: 0.5rem;
+    background-color: color-mix(in oklab, var(--surface-h2) 78%, transparent);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .obsidian-actions .md-search:not([data-md-state="active"]) .md-search__form:hover {
+    border-color: var(--jewel-amethyst);
+  }
+
+  .obsidian-actions .md-search:not([data-md-state="active"]) .md-search__input {
+    block-size: 2rem;
+    padding-inline-start: 2.1rem;
+    font-size: 0.82rem;
+    color: var(--text-primary);
+  }
+
+  .obsidian-actions .md-search:not([data-md-state="active"]) .md-search__input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .obsidian-actions .md-search:not([data-md-state="active"]) .md-search__icon {
+    inset-block-start: 0.25rem;
+    inset-inline-start: 0.35rem;
+    color: var(--text-muted);
+  }
+}
+
+/* Responsive Row 2 wrap below 820px — keeps all 5 links visible with zero drawer */
+@media (max-width: 51.25em) {
+  html {
+    scroll-padding-block-start: 7.25rem;
+  }
+
+  .obsidian-header__inner.md-grid {
+    flex-wrap: wrap;
+    padding-block: 0.5rem 0.35rem;
+    gap: 0.4rem 0.6rem;
+  }
+
+  .obsidian-brand {
+    order: 1;
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .obsidian-actions {
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  .obsidian-nav {
+    order: 3;
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+    padding-block-start: 0.35rem;
+    border-block-start: 1px solid var(--border-faint);
+    gap: clamp(0.65rem, 3.5vw, 1.35rem);
+  }
+}
+
+/* Tight phone viewports (<= 480px): fit brand + breadcrumbs & all 5 nav items cleanly */
+@media (max-width: 30em) {
+  .obsidian-brand {
+    gap: 0.45rem;
+  }
+
+  .obsidian-brand__title {
+    font-size: 0.9rem;
+  }
+
+  .obsidian-brand__crumb {
+    font-size: 0.84rem;
+  }
+
+  .obsidian-nav {
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .obsidian-nav__link {
+    font-size: 0.84rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .obsidian-actions .md-header__button {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout Grid, Suppressed Left Sidebars & Collision-Free Right TOC
+   -------------------------------------------------------------------------- */
+
+/* Eliminate Material's left navigation drawer & blog post metadata sidebar */
+.md-sidebar--primary,
+.md-sidebar--post,
+.md-nav--primary {
+  display: none !important;
+}
+
+.md-main__inner.md-grid {
+  max-inline-size: 67.5rem;
+  margin-inline: auto;
+  margin-block-start: 0.75rem;
+  padding-inline: clamp(1rem, 3vw, 1.75rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.md-content,
+.md-content--post {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  max-inline-size: 46.5rem;
+}
+
+/* Center standalone pages that have no right TOC */
+.md-main__inner.md-grid:not(:has(.md-sidebar--secondary .md-nav__item)) {
+  justify-content: center;
+}
+
+.md-content__inner {
+  margin-inline: 0;
+  padding-block: 1.25rem 3.5rem;
+  padding-inline: 0;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+/* Right sticky Table of Contents (>= 60em / 960px) */
+.md-sidebar--secondary {
+  order: 2;
+  inline-size: 14rem;
+  flex: 0 0 14rem;
+  margin-inline: 0;
+  padding-block: 1.5rem;
+}
+
+.md-sidebar--secondary:not(:has(.md-nav__item)) {
+  display: none;
+}
+
+.md-nav--secondary {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.md-nav--secondary .md-nav__title {
+  background: transparent !important;
   box-shadow: none !important;
-  transition: border-color 0.15s ease;
+  padding-inline: 0.65rem;
+  padding-block: 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.md-nav--secondary .md-nav__list {
+  padding-inline-start: 0;
+}
+
+.md-nav--secondary .md-nav .md-nav__list {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--border-faint);
+  margin-inline-start: 0.65rem;
+}
+
+.md-nav--secondary .md-nav__link {
+  margin-block: 0.2rem;
+  padding-inline: 0.65rem;
+  padding-block: 0.15rem;
+  color: var(--text-muted);
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.md-nav--secondary .md-nav__link:hover {
+  color: var(--text-strong);
+}
+
+.md-nav--secondary .md-nav__link--active {
+  color: var(--jewel-amethyst);
+  font-weight: 600;
+}
+
+/* Inline Collapsible TOC: hidden on wide screens, shown before collision (< 60em / 960px) */
+.obsidian-inline-toc,
+.md-typeset details.obsidian-inline-toc {
+  display: none;
+  margin-block: 0 1.4rem;
+  background: var(--surface-h3);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+  box-shadow: none;
+  padding: 0.65rem 1rem;
+  font-size: 0.86rem;
+}
+
+.md-typeset details.obsidian-inline-toc > summary {
   cursor: pointer;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-[data-md-color-scheme="slate"] .md-post.md-post--excerpt {
-  --ccard-border-color: rgba(255, 255, 255, 0.1);
-  background-color: rgba(255, 255, 255, 0.02) !important;
-  box-shadow: none !important;
+.md-typeset details.obsidian-inline-toc > summary::before {
+  content: "▸" / "";
+  position: static;
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  mask-image: none;
+  -webkit-mask-image: none;
+  color: var(--jewel-amethyst);
+  font-size: 0.9rem;
+  transition: transform 0.16s ease;
 }
 
-[data-md-color-scheme="default"] .md-post.md-post--excerpt {
-  --ccard-border-color: rgba(35, 32, 41, 0.12);
-  background-color: #ffffff !important;
-  box-shadow: none !important;
+.md-typeset details.obsidian-inline-toc[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.md-typeset details.obsidian-inline-toc > summary::after {
+  display: none;
+}
+
+.obsidian-inline-toc__list {
+  margin: 0.65rem 0 0.2rem;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.obsidian-inline-toc__list a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.obsidian-inline-toc__list a:hover {
+  color: var(--link-hover);
+}
+
+@media (max-width: 59.98em) {
+  .md-sidebar--secondary {
+    display: none !important;
+  }
+
+  .md-main__inner.md-grid {
+    justify-content: center;
+  }
+
+  .obsidian-inline-toc,
+  .md-typeset details.obsidian-inline-toc {
+    display: block;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Editorial Typography & Lead Prose
+   -------------------------------------------------------------------------- */
+
+.md-typeset {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.md-typeset :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.md-typeset :is(p, li, blockquote) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.md-typeset h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 0 0 0.45rem;
+  color: var(--text-strong);
+}
+
+.md-typeset .subtitle {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0 0 1.65rem;
+}
+
+.md-typeset .hero-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.02rem + 0.7vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--text-strong);
+  margin: 0.25rem 0 1.75rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--jewel-amethyst);
+}
+
+.md-typeset .hero-lead em {
+  font-style: normal;
+  background: linear-gradient(
+    110deg var(--in-oklab),
+    var(--text-strong) 25%,
+    var(--link-color) 75%,
+    var(--jewel-cyan) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.md-typeset a {
+  color: var(--link-color);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--link-color) 42%, transparent);
+  text-underline-offset: 0.18em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.md-typeset a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+.md-typeset code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.14em 0.38em;
+  border-radius: 4px;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  border: 1px solid var(--border-faint);
+}
+
+.md-typeset blockquote {
+  margin-block: 0.75rem;
+  margin-inline: 0;
+  padding: 0.55rem 0.95rem;
+  border-inline-start: 2px solid color-mix(in oklab, var(--card-accent, var(--jewel-amethyst)) 58%, transparent);
+  background: color-mix(in oklab, var(--card-accent, var(--jewel-amethyst)) 6%, transparent);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-primary);
+}
+
+.md-typeset blockquote > :first-child {
+  margin-block-start: 0;
+}
+
+.md-typeset blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+/* Heading Permalink Anchors */
+.md-typeset .headerlink {
+  color: var(--text-faint);
+  text-decoration: none;
+  opacity: 0;
+  margin-inline-start: 0.35rem;
+  font-weight: 400;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.md-typeset :is(h1, h2, h3, h4, h5, h6):hover .headerlink,
+.md-typeset .headerlink:focus-visible {
+  opacity: 1;
+  color: var(--card-accent, var(--jewel-amethyst));
+}
+
+/* --------------------------------------------------------------------------
+   6. Pure Markdown Heading Cards (`markdown-heading-cards`)
+   -------------------------------------------------------------------------- */
+
+.md-typeset .hcard {
+  --card-accent: var(--jewel-amethyst);
+  --hcard-depth: 0;
+
+  position: relative;
+  margin-inline-start: calc(var(--hcard-depth) * var(--hcard-indent));
+  margin-block: 0 0.95rem;
+  border-radius: 0.65rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Depth Scaling (0..5) */
+.md-typeset .hcard[data-depth="0"] { --hcard-depth: 0; }
+.md-typeset .hcard[data-depth="1"] { --hcard-depth: 1; }
+.md-typeset .hcard[data-depth="2"] { --hcard-depth: 2; }
+.md-typeset .hcard[data-depth="3"] { --hcard-depth: 3; }
+.md-typeset .hcard[data-depth="4"] { --hcard-depth: 4; }
+.md-typeset .hcard[data-depth="5"] { --hcard-depth: 5; }
+
+/* 4-Color Jewel-Neon Group Filament Cycle */
+.md-typeset .hcard:is(
+  [data-group="1"], [data-group="5"], [data-group="9"], [data-group="13"],
+  [data-group="17"], [data-group="21"], [data-group="25"], [data-group="29"]
+) {
+  --card-accent: var(--jewel-amethyst);
+}
+
+.md-typeset .hcard:is(
+  [data-group="2"], [data-group="6"], [data-group="10"], [data-group="14"],
+  [data-group="18"], [data-group="22"], [data-group="26"], [data-group="30"]
+) {
+  --card-accent: var(--jewel-cyan);
+}
+
+.md-typeset .hcard:is(
+  [data-group="3"], [data-group="7"], [data-group="11"], [data-group="15"],
+  [data-group="19"], [data-group="23"], [data-group="27"], [data-group="31"]
+) {
+  --card-accent: var(--jewel-orchid);
+}
+
+.md-typeset .hcard:is(
+  [data-group="4"], [data-group="8"], [data-group="12"], [data-group="16"],
+  [data-group="20"], [data-group="24"], [data-group="28"], [data-group="32"]
+) {
+  --card-accent: var(--jewel-indigo);
+}
+
+/* H2 Root Cards */
+.md-typeset .hcard--h2 {
+  margin-block-start: 1.35rem;
+  padding: 1.2rem 1.45rem;
+  background: var(--surface-h2);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--card-accent);
+}
+
+.md-typeset .hcard--h2:first-of-type {
+  margin-block-start: 0.5rem;
+}
+
+.md-typeset .hcard--h2.hcard--header-only {
+  padding-block: 0.9rem;
+  margin-block-end: 0.65rem;
+}
+
+.md-typeset .hcard--h2 > h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.16rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+
+.md-typeset .hcard--h2.hcard--header-only > h2 {
+  margin-block-end: 0;
+}
+
+/* H3 Indented Sibling Cards */
+.md-typeset .hcard--h3 {
+  margin-block: 0 0.7rem;
+  padding: 1rem 1.3rem;
+  background: var(--surface-h3);
+  border: 1px solid var(--border-faint);
+  border-inline-start: 2px solid color-mix(in oklab, var(--card-accent) 62%, transparent);
+}
+
+.md-typeset .hcard--h3 > h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+/* H4+ Deep Cards (when opted in via levels or {: .card }) */
+.md-typeset :is(.hcard--h4, .hcard--h5, .hcard--h6) {
+  margin-block: 0 0.65rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--surface-h3);
+  border: 1px solid var(--border-faint);
+  border-inline-start: 2px solid color-mix(in oklab, var(--card-accent) 48%, transparent);
+}
+
+/* Inline Subheadings Inside Cards (H4–H6 by default) */
+.md-typeset .hcard > h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size-adjust: cap-height from-font;
+  color: var(--text-muted);
+}
+
+.md-typeset .hcard > :is(h5, h6) {
+  margin: 0.85rem 0 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Trim trailing margins inside cards */
+.md-typeset .hcard > :last-child {
+  margin-block-end: 0;
+}
+
+.md-typeset .hcard :is(ul, ol) {
+  margin-block: 0.45rem 0.65rem;
+}
+
+.md-typeset .hcard li {
+  margin-block: 0.25rem;
+}
+
+/* Danger State (`## Or Else What? {: .danger }`) */
+.md-typeset .hcard.danger {
+  --card-accent: var(--jewel-crimson);
+  background: color-mix(in oklab, var(--surface-h2), var(--jewel-crimson) 8%);
+  border-color: color-mix(in oklab, var(--jewel-crimson) 34%, transparent);
+  border-inline-start-color: var(--jewel-crimson);
+}
+
+.md-typeset .hcard.danger > :is(h2, h3) {
+  color: color-mix(in oklab, var(--text-strong), var(--jewel-crimson) 24%);
+}
+
+/* Reader Active Card Highlight (`pagination.js`) */
+.md-typeset .hcard.is-current-card {
+  border-color: color-mix(in oklab, var(--card-accent) 24%, var(--border-subtle));
+  border-inline-start-color: var(--card-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--card-accent) 14%, transparent),
+    var(--shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   7. Notes Feed (`material/blog` Post Excerpt Cards) & Footer
+   -------------------------------------------------------------------------- */
+
+.md-post.md-post--excerpt {
+  margin-block: 0 1.2rem;
+  padding: 1.3rem 1.5rem;
+  background: var(--surface-h2);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--jewel-amethyst);
+  border-radius: 0.65rem;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
 .md-post.md-post--excerpt:hover {
-  transform: none;
-  box-shadow: none !important;
+  border-color: color-mix(in oklab, var(--jewel-amethyst) 45%, var(--border-subtle));
+  transform: translateY(-1px);
 }
 
-/* Title and content lead the card */
-.md-post.md-post--excerpt .md-post__content {
-  order: 1 !important;
+.md-post--excerpt .md-post__header {
+  margin-block-end: 0.45rem;
 }
 
-/* Metadata header: Tiny bottom-right inset instead of leading the card */
-.md-post.md-post--excerpt .md-post__header {
-  order: 2 !important;
-  margin-top: 0.6rem !important;
-  margin-bottom: 0 !important;
-  align-self: flex-end !important;
-  text-align: right !important;
+.md-post--excerpt .md-post__meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-faint);
 }
 
-.md-post.md-post--excerpt .md-post__meta {
-  font-family: 'Space Mono', SFMono-Regular, Menlo, Monaco, monospace;
-  font-size: 0.72rem;
-  opacity: 0.6;
-}
-
-.md-post.md-post--excerpt .md-meta__list {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  gap: 0.6rem !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  list-style: none !important;
-}
-
-.md-post.md-post--excerpt .md-meta__item {
-  margin: 0 !important;
-  font-size: 0.72rem !important;
-}
-
-/* Event Card Title */
-.md-post.md-post--excerpt .md-post__content > h2 {
-  font-family: var(--md-text-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-weight: 600;
-  font-size: 1.25rem !important;
-  margin: 0.25rem 0 0.75rem !important;
-  letter-spacing: -0.01em;
-}
-
-.md-post.md-post--excerpt .md-post__content > h2 a.toclink {
-  color: var(--md-default-fg-color) !important;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.md-post.md-post--excerpt .md-post__content > h2 a.toclink:hover {
-  opacity: 0.85;
-  text-decoration: underline;
-}
-
-/* Right-aligned Square Action Button */
-@media (min-width: 550px) {
-  .md-post.md-post--excerpt {
-    padding-right: 5.5rem !important;
-  }
-
-  .md-post.md-post--excerpt .md-post__action {
-    position: absolute;
-    right: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    margin: 0 !important;
-  }
-}
-
-@media (max-width: 549px) {
-  .md-post.md-post--excerpt .md-post__action {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: flex-end;
-  }
-}
-
-.md-post.md-post--excerpt .md-post__action a {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 42px !important;
-  height: 42px !important;
-  min-width: 42px !important;
-  padding: 0 !important;
-  border-radius: 8px !important;
-  background-color: transparent !important;
-  border: 1px solid color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 50%, transparent) !important;
-  box-shadow: none !important;
-  transition: background-color 0.15s ease, border-color 0.15s ease !important;
-  font-size: 0 !important;
-  color: transparent !important;
-  line-height: 1 !important;
-  text-decoration: none !important;
-}
-
-.md-post.md-post--excerpt .md-post__action a::before {
-  content: "";
-  display: block;
-  width: 20px;
-  height: 20px;
-  background-image: url("../assets/open-page.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  opacity: 0.85;
-}
-
-[data-md-color-scheme="default"] .md-post.md-post--excerpt .md-post__action a::before {
-  filter: invert(0.8);
-}
-
-.md-post.md-post--excerpt:hover .md-post__action a,
-.md-post.md-post--excerpt .md-post__action a:hover {
-  transform: none !important;
-  box-shadow: none !important;
-  background-color: color-mix(in srgb, var(--ccard-color, var(--md-primary-fg-color)) 14%, transparent) !important;
-  border-color: var(--ccard-color, var(--md-primary-fg-color)) !important;
-}
-
-/* Also support explicit side-by-side flex split container if ever used */
-.card-split {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.card-split > :first-child {
-  flex: 1 1 auto;
-}
-
-.card-split > :last-child {
-  flex: 0 0 auto;
-}
-
-@media (max-width: 767px) {
-  .card-split {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .card-split > :last-child {
-    margin-top: 0.5rem;
-    text-align: center;
-  }
-}
-
-/* Accessibility / Screen-reader only */
-.visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-/* ============================================================
-   Navigation & Layout: No Left Gutter, Breadcrumb in Header
-   ============================================================ */
-
-/* Desktop: Remove the redundant left navigation gutter completely */
-@media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
-    display: none !important;
-  }
-}
-
-/* Header Breadcrumb: Site Name › Section */
-.md-header__title .md-header__ellipsis {
-  display: flex !important;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.md-header__title .md-header__topic {
-  display: inline-flex !important;
-  position: static !important;
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-/* Breadcrumb Links */
-.md-header__topic-link {
-  color: inherit !important;
-  text-decoration: none !important;
-  display: inline-flex;
-  align-items: center;
-  transition: opacity 0.2s ease;
-  cursor: pointer;
-}
-
-.md-header__topic-link:hover {
-  opacity: 0.85;
-  text-decoration: underline !important;
-}
-
-/* First topic (Site Name) */
-.md-header__topic:first-child {
+.md-post--excerpt .md-post__content > h2 {
+  margin: 0.25rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
   font-weight: 700;
-  color: #ffffff;
 }
 
-/* Any crumb after the first (Sections / Page titles) */
-.md-header__title .md-header__topic:not(:first-child) {
-  display: inline-flex !important;
-  align-items: center;
-  color: rgba(255, 255, 255, 0.75);
-  font-weight: 500;
-  font-size: 0.95rem;
+.md-post--excerpt .md-post__content > h2 a {
+  color: var(--text-strong);
+  text-decoration: none;
 }
 
-.md-header__title .md-header__topic:not(:first-child)::before {
-  content: "›";
-  margin-right: 0.35rem;
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 300;
+.md-post--excerpt .md-post__content > h2 a:hover {
+  color: var(--jewel-cyan);
 }
 
-/* Hide breadcrumb topic only if empty */
-.md-header__title .md-header__topic:has(span:empty) {
-  display: none !important;
+.md-post--excerpt .md-post__action a {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--jewel-cyan);
+  text-decoration: none;
 }
 
-/* Suppress empty header container when title is visually hidden in body */
-.md-content__inner > header:has(> .visually-hidden:only-child),
-.md-content__inner > header:empty {
-  display: none !important;
+/* Minimal Footer */
+.md-footer {
+  background: transparent;
+  border-block-start: 1px solid var(--border-faint);
+  color: var(--text-faint);
+}
+
+.md-footer-meta {
+  background: transparent;
+}
+
+/* Back-to-top Pill */
+.md-top {
+  background: var(--surface-elevated);
+  color: var(--text-strong);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+}
+
+.md-top:hover {
+  background: var(--surface-h2);
+  border-color: var(--jewel-amethyst);
+}
+
+/* Forced Colors (Windows High Contrast) Fallbacks */
+@media (forced-colors: active) {
+  .md-typeset .hcard,
+  .md-post.md-post--excerpt {
+    border: 1px solid CanvasText;
+    border-inline-start-width: 4px;
+  }
+
+  .obsidian-nav__link.is-active {
+    text-decoration: underline;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .obsidian-logo,
+  .md-post.md-post--excerpt,
+  .md-typeset .hcard {
+    transition: none;
+  }
 }

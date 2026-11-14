@@ -2,35 +2,30 @@ site_name: NYC Trance
 site_description: A little social club for those around the big city with open minds
 site_author: nyctrance
 site_url: https://nyctrance.github.io/
-repo_url: https://github.com/nyctrance/nyctrance.github.io
-repo_name: nyctrance/nyctrance.github.io
 
 theme:
   name: material
   custom_dir: overrides
   language: en
+  font: false
   logo: assets/spiral.gif
   favicon: assets/spiral.gif
   palette:
-    # Day / warm light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: deep purple
-      accent: deep purple
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    # Nocturnal / slate mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: deep purple
-      accent: deep purple
+    # Default nocturnal Obsidian Filament mode
+    - scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+    # Optional soft-alabaster light reading mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.path
     - navigation.top
     - navigation.tracking
@@ -47,14 +42,12 @@ extra_javascript:
 
 markdown_extensions:
   - md_in_html
-  - admonition_headings
+  - admonition
   - pymdownx.details
   - pymdownx.superfences
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
-  - pymdownx.snippets:
-      base_path: ["docs", "."]
   - pymdownx.magiclink
   - attr_list
   - def_list
@@ -64,23 +57,24 @@ markdown_extensions:
   - toc:
       permalink: true
       toc_depth: 3
+  - heading_cards:
+      default_enabled: true
+      levels: [2, 3]
 
 plugins:
   - search
   - blog:
-      blog_dir: events
+      blog_dir: notes
       blog_toc: true
       post_url_format: "{slug}"
       archive: false
-  - blog:
-      blog_dir: articles
-      blog_toc: true
-      post_url_format: "{slug}"
-      archive: false
+      categories: false
   - redirects:
       redirect_maps:
-        drafts/speed-trance.md: articles/posts/2026-09-25-speed-trance.md
-  - macros
+        drafts/speed-trance.md: notes/posts/2026-09-25-speed-trance.md
+        articles/speed-trance.md: notes/posts/2026-09-25-speed-trance.md
+        articles/index.md: notes/index.md
+        events/2026-09-25-speed-trance.md: events.md
 
 hooks:
   - hooks/unlisted.py
@@ -88,12 +82,7 @@ hooks:
 
 nav:
   - Home: index.md
+  - Events: events.md
+  - Notes: notes/index.md
   - Consent: consent.md
-  - Events: events/index.md
-  - Articles: articles/index.md
   - Links: links.md
-
-not_in_nav: |
-  main.md
-  snippets/*
-

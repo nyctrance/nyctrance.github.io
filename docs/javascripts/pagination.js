@@ -1,52 +1,34 @@
 /**
- * TOC-Driven Heading & Phase Reader
- * For nyctrance.github.io workshop outlines and class notes
+ * TOC-Driven Heading & Card Reader
+ * For nyctrance.github.io workshop outlines and notes (`pagination: true`)
  *
- * - Vertical scrolling (↑, ↓, Space, Shift+Space) is 100% native for micro-adjustments and continuous reading.
- * - Discrete heading/phase jumping uses horizontal arrows (→, ←), vim keys (j, k), and brackets (], [).
- * - Navigates directly via the Table of Contents (TOC) hierarchy as the single source of truth.
+ * - Vertical scrolling (↑, ↓, Space, Shift+Space) stays 100% native.
+ * - Discrete section jumping uses horizontal arrows (→, ←), vim keys (j, k), and brackets (], [).
+ * - Highlights the active `.hcard` as you scroll or jump.
  */
 
 (function () {
   'use strict';
 
   function initTOCReader() {
-    // Only activate on pages marked with data-pagination
     const container = document.querySelector('[data-pagination="true"]');
     if (!container) return;
 
-    // 1. Get all top-level cards and inject right-floated badges on card headers
-    const cards = Array.from(document.querySelectorAll('.md-typeset :is(.admonition.ccard.h2, details.ccard.h2)'));
-    const totalCards = cards.length;
+    const cards = Array.from(document.querySelectorAll('.md-typeset .hcard'));
 
-    cards.forEach((card, index) => {
-      const titleElem = card.querySelector('.admonition-title, summary');
-      if (titleElem && !titleElem.querySelector('.card-pagination-badge')) {
-        const badge = document.createElement('span');
-        badge.className = 'card-pagination-badge';
-        const currentNum = String(index + 1).padStart(2, '0');
-        const totalNum = String(totalCards).padStart(2, '0');
-        badge.textContent = `${currentNum} / ${totalNum}`;
-        badge.setAttribute('aria-label', `Card ${index + 1} of ${totalCards}`);
-        titleElem.appendChild(badge);
-      }
-    });
-
-    // 2. Discover all TOC anchor links (excluding the page h1 title)
     function getTOCLinks() {
       const allLinks = Array.from(document.querySelectorAll('.md-nav--secondary a.md-nav__link[href^="#"]'));
       return allLinks.filter(link => {
         const href = link.getAttribute('href');
-        return href && href !== '#' && !href.includes('workshop-master-outline');
+        return Boolean(href && href.length > 1);
       });
     }
 
-    // 3. Find the currently active TOC index based on scroll position
     function getActiveIndex(tocLinks) {
       if (tocLinks.length === 0) return 0;
 
       const header = document.querySelector('.md-header');
-      const headerThreshold = (header ? header.getBoundingClientRect().bottom : 48) + 12;
+      const headerThreshold = (header ? header.getBoundingClientRect().bottom : 56) + 16;
 
       let activeIdx = 0;
       for (let i = 0; i < tocLinks.length; i++) {
@@ -64,20 +46,14 @@
       return activeIdx;
     }
 
-    // 4. Update parent card highlight when a heading is active
     function syncCardHighlight(targetElem) {
       if (!targetElem) return;
-      const parentCard = targetElem.closest('.admonition.ccard.h2, details.ccard.h2') || (targetElem.classList.contains('ccard') ? targetElem : null);
+      const parentCard = targetElem.closest('.hcard');
       cards.forEach(card => {
-        if (card === parentCard) {
-          card.classList.add('is-current-card');
-        } else {
-          card.classList.remove('is-current-card');
-        }
+        card.classList.toggle('is-current-card', card === parentCard);
       });
     }
 
-    // 5. Navigate to TOC link at index
     function navigateToIndex(index, tocLinks) {
       if (index < 0 || index >= tocLinks.length) return;
       const targetLink = tocLinks[index];
@@ -87,10 +63,6 @@
       syncCardHighlight(targetElem);
 
       if (targetElem) {
-        const detailsParent = targetElem.closest('details');
-        if (detailsParent && !detailsParent.open) {
-          detailsParent.open = true;
-        }
         targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
         history.replaceState(null, '', '#' + targetId);
       } else {
@@ -98,7 +70,6 @@
       }
     }
 
-    // 6. Listen for scroll to dynamically update card highlight
     let scrollDebounce = null;
     function onScroll() {
       if (scrollDebounce) return;
@@ -116,7 +87,6 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Initial highlight sync
     const initialLinks = getTOCLinks();
     if (initialLinks.length > 0) {
       const initialIdx = getActiveIndex(initialLinks);
@@ -124,22 +94,14 @@
       syncCardHighlight(document.getElementById(targetId));
     }
 
-    // 7. Keyboard Navigation:
-    // Only intercepts horizontal arrows (→, ←), vim keys (j, k), and brackets (], [).
-    // Leaves ↑, ↓, Space, and Shift+Space untouched for native continuous scrolling!
     function onKeyDown(e) {
-      // Don't intercept when typing in text inputs
       const target = e.target;
       const tag = target ? target.tagName.toLowerCase() : '';
       if (['input', 'textarea', 'select'].includes(tag) || (target && target.isContentEditable)) {
         return;
       }
 
-      // Check if search modal is active
-      const searchInput = document.querySelector('.md-search__input:focus');
-      if (searchInput) return;
-
-      // Ignore modifier combinations (Cmd, Ctrl, Alt)
+      if (document.querySelector('.md-search__input:focus')) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const tocLinks = getTOCLinks();
@@ -147,7 +109,6 @@
 
       const currentIdx = getActiveIndex(tocLinks);
 
-      // Next Heading: ArrowRight, j, ]
       if (e.key === 'ArrowRight' || e.key === 'j' || e.key === ']') {
         if (currentIdx < tocLinks.length - 1) {
           e.preventDefault();
@@ -156,13 +117,11 @@
         return;
       }
 
-      // Previous Heading: ArrowLeft, k, [
       if (e.key === 'ArrowLeft' || e.key === 'k' || e.key === '[') {
         if (currentIdx > 0) {
           e.preventDefault();
           navigateToIndex(currentIdx - 1, tocLinks);
         }
-        return;
       }
     }
 
@@ -170,7 +129,6 @@
     window.addEventListener('keydown', onKeyDown);
   }
 
-  // 8. Make blog post excerpt cards clickable
   function initPostCardClicks() {
     const postCards = document.querySelectorAll('.md-post.md-post--excerpt');
     postCards.forEach(card => {
@@ -178,7 +136,7 @@
       card.dataset.hasCardClick = 'true';
       card.addEventListener('click', (e) => {
         if (e.target.closest('a, button, input, select, textarea')) return;
-        const link = card.querySelector('.md-post__action a, h2 a.toclink');
+        const link = card.querySelector('.md-post__action a, h2 a.toclink, h2 a');
         if (link && link.href) {
           link.click();
         }
@@ -191,7 +149,6 @@
     initPostCardClicks();
   }
 
-  // Material for MkDocs instant loading compatibility
   if (typeof document$ !== 'undefined') {
     document$.subscribe(init);
   } else if (document.readyState === 'loading') {
