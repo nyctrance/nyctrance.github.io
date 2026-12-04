@@ -872,6 +872,15 @@ body {
   color: var(--text-strong);
 }
 
+.md-typeset .hcard--h3.hcard--header-only {
+  padding-block: 0.7rem;
+  margin-block-end: 0.55rem;
+}
+
+.md-typeset .hcard--h3.hcard--header-only > h3 {
+  margin-block-end: 0;
+}
+
 /* H4+ Deep Cards (when opted in via levels or {: .card }) */
 .md-typeset :is(.hcard--h4, .hcard--h5, .hcard--h6) {
   margin-block: 0 0.65rem;
@@ -881,8 +890,25 @@ body {
   border-inline-start: 2px solid color-mix(in oklab, var(--card-accent) 48%, transparent);
 }
 
+.md-typeset .hcard--h4 > h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+}
+
+.md-typeset .hcard--h4.hcard--header-only {
+  padding-block: 0.65rem;
+}
+
+.md-typeset .hcard--h4.hcard--header-only > h4 {
+  margin-block-end: 0;
+}
+
 /* Inline Subheadings Inside Cards (H4–H6 by default) */
-.md-typeset .hcard > h4 {
+.md-typeset .hcard:not(.hcard--h4) > h4 {
   margin: 1rem 0 0.4rem;
   font-size: 0.76rem;
   font-weight: 700;

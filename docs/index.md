@@ -12,7 +12,7 @@ hide:
   <em>A little social club for those around the big city with open minds.</em>
 </p>
 
-## Monthly Speed Trance Social
+## Munches & Hypno Jams
 
 Meet people around New York City with a shared interest in recreational hypnosis and mind-play. Ask questions, practice foundational skills, and make friends in a welcoming, low-pressure setting.
 
