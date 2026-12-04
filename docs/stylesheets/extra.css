@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NYC Trance — Obsidian Filament Theme
+   NYC Trance -- Obsidian Filament Theme
    Minimalist nocturnal dark-vaporwave palette + optional soft-alabaster light
    ========================================================================== */
 
@@ -28,7 +28,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Theme Tokens — Default Dark ("slate") & Optional Light ("default")
+   1. Theme Tokens -- Default Dark ("slate") & Optional Light ("default")
    -------------------------------------------------------------------------- */
 
 :root,
@@ -408,7 +408,7 @@ body {
   }
 }
 
-/* Responsive Row 2 wrap below 820px — keeps all 5 links visible with zero drawer */
+/* Responsive Row 2 wrap below 820px -- keeps all 5 links visible with zero drawer */
 @media (max-width: 51.25em) {
   html {
     scroll-padding-block-start: 7.25rem;

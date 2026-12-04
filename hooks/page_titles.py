@@ -103,7 +103,7 @@ def on_page_content(html: str, *, page: Page, config: MkDocsConfig, files: Files
 
     items_html = []
     for item in toc_items:
-        safe_title = html_lib.escape(str(item.title))
+        safe_title = html_lib.escape(html_lib.unescape(str(item.title)))
         safe_url = html_lib.escape(str(item.url), quote=True)
         items_html.append(f'<li><a href="{safe_url}">{safe_title}</a></li>')
 

@@ -6,7 +6,7 @@ description: "A 4-hour recreational hypnosis workshop combining theory, consent,
 pagination: true
 ---
 
-Full curriculum and speaker notes for our 4-hour Speed Trance workshop — alternating foundational mental models (Magic Circle, FRIES, Cold Control, CREAM), active subject skills, breathwork, progressive muscle relaxation, eye fixation, fractionation, and cognitive-overload games.
+Full curriculum and speaker notes for our 4-hour Speed Trance workshop -- alternating foundational mental models (Magic Circle, FRIES, Cold Control, CREAM), active subject skills, breathwork, progressive muscle relaxation, eye fixation, fractionation, and cognitive-overload games.
 
 <!-- more -->
 
@@ -14,26 +14,26 @@ Full curriculum and speaker notes for our 4-hour Speed Trance workshop — alter
 
 ### Workshop Logistics
 
-* **Format**: 4-Hour Recreational / Kink Hypnosis Workshop (6:00 PM – 10:00 PM)
+* **Format**: 4-Hour Recreational / Kink Hypnosis Workshop (6:00 PM - 10:00 PM)
 * **Schedule Architecture (Alternating Theory & Practice)**:
-    * `18:00 – 18:20`: **1. Preamble** (Core models: FRIES, HOT, Cold Control, CREAM)
-    * `18:20 – 18:30`: **2. Opening Ceremonies** (Lock doors, consent checkpoint, house rules)
-    * `18:30 – 18:50`: **3. Practice 1**: Breathwork — Pacing & Leading; Wakeners
-    * `18:50 – 19:10`: **4. Theory 1**: Subject Skills
-    * `19:10 – 19:40`: **5. Practice 2**: Progressive Muscle Relaxation & Catalepsy
-    * `19:40 – 20:10`: **6. Practice 3**: Eye Fixation Inductions & Sensory Phenomena
-    * `20:10 – 20:30`: **7. Theory 2**: Modalities, Styles & "Tricky Brains"
-    * `20:30 – 21:00`: **8. Practice 4**: Handshake Interrupt, Fractionation & Triggers
-    * `21:00 – 21:10`: **9. Closing Ceremonies** (Room-wide grounding & de-roling)
-    * `21:10 – 21:30`: **10. Encore**: Confusion Inductions & The "I Don't Know" Game
-    * `21:30 – 22:00+`: **11. Open Floor & Free Play**
+    * `18:00 - 18:20`: **1. Preamble** (Core models: FRIES, HOT, Cold Control, CREAM)
+    * `18:20 - 18:30`: **2. Opening Ceremonies** (Lock doors, consent checkpoint, house rules)
+    * `18:30 - 18:50`: **3. Practice 1**: Breathwork -- Pacing & Leading; Wakeners
+    * `18:50 - 19:10`: **4. Theory 1**: Subject Skills
+    * `19:10 - 19:40`: **5. Practice 2**: Progressive Muscle Relaxation & Catalepsy
+    * `19:40 - 20:10`: **6. Practice 3**: Eye Fixation Inductions & Sensory Phenomena
+    * `20:10 - 20:30`: **7. Theory 2**: Modalities, Styles & "Tricky Brains"
+    * `20:30 - 21:00`: **8. Practice 4**: Handshake Interrupt, Fractionation & Triggers
+    * `21:00 - 21:10`: **9. Closing Ceremonies** (Room-wide grounding & de-roling)
+    * `21:10 - 21:30`: **10. Encore**: Confusion Inductions & The "I Don't Know" Game
+    * `21:30 - 22:00+`: **11. Open Floor & Free Play**
 
 ### Room Setup & Logistics
 
 * Scattered pairs of facing chairs.
 * Nametags: **Green** (welcome active coaching/corrections during practice), **anything else** (normal amounts of space; play without unsolicited interventions).
 
-## 1. Preamble (18:00 – 18:20)
+## 1. Preamble (18:00 - 18:20)
 
 *Setting mental models, communication foundations, and negotiations.*
 
@@ -83,7 +83,7 @@ We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-grea
 * Preexistings?: Phobias? (Emotional) triggers? Medical conditions?
 * Style?: Permissive vs authoritative; direct vs indirect; fast vs slow; modalities...
 
-## 2. Opening Ceremonies (18:20 – 18:30)
+## 2. Opening Ceremonies (18:20 - 18:30)
 
 *Lock the doors! Establishing our magic circle.*
 
@@ -92,7 +92,7 @@ We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-grea
 * Recreational context; potential for emotional "splash" or abreaction.
 * Ask, don't guess (touch, phobias, medical stuff, ...).
 * Play nice. Be kind, be respectful; keep it PG.
-* **Blanket consent** — if you play together — for suggestions:
+* **Blanket consent** -- if you play together -- for suggestions:
     * Breathing
     * Being a good, skilled subject
     * Calm, relaxation, energy, feeling good, enjoyment
@@ -113,7 +113,7 @@ We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-grea
     *(Encore demo: Confusion + You Don't Know)*
 * And someone seated adjacent who knows what they're doing to show demo friends a different experience during the turn.
 
-## 3. Practice 1: Breathwork — Pacing & Leading (18:30 – 18:50)
+## 3. Practice 1: Breathwork -- Pacing & Leading (18:30 - 18:50)
 
 *Low-stakes calibration; synchronizing rhythm without complex suggestions.*
 
@@ -154,7 +154,7 @@ We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-grea
 
 > 3. **Up up up! Wide awake!**
 
-## 4. Theory 1: Subject Skills (18:50 – 19:10)
+## 4. Theory 1: Subject Skills (18:50 - 19:10)
 
 *Reframing the subject's role from passive to active, defining core skills, and establishing brakes.*
 
@@ -162,7 +162,7 @@ We use a [FRIES model](https://www.plannedparenthood.org/planned-parenthood-grea
 
 #### Brains are weird
 
-* **Somatization**: Your mind drives your reality — imagining a cold movie theater raises goosebumps; imagining getting in an argument raises your hackles.
+* **Somatization**: Your mind drives your reality -- imagining a cold movie theater raises goosebumps; imagining getting in an argument raises your hackles.
 * **It's a gradient**: Any hesitation, heaviness, or shift in sensation is a successful experiment.
 
 #### The Verbs
@@ -196,7 +196,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
     * **Yellow**: Pause, check in, adjust pacing (or tap twice, or ASL "Y" hand).
     * **Red**: Stop immediately, end scene (or continuous tapping, or ASL "R" hand).
 
-## 5. Practice 2: Progressive Muscle Relaxation & Catalepsy (19:10 – 19:40)
+## 5. Practice 2: Progressive Muscle Relaxation & Catalepsy (19:10 - 19:40)
 
 *Putting it together, relaxation, suggestion.*
 
@@ -244,7 +244,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
 * Count up 1-2-3, shake out, clear.
 
-## 6. Practice 3: Eye Fixation Inductions & Sensory Phenomena (19:40 – 20:10)
+## 6. Practice 3: Eye Fixation Inductions & Sensory Phenomena (19:40 - 20:10)
 
 *Same idea, totally different, and much faster!*
 
@@ -252,7 +252,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
 * **Time Budget**: 5 min discussion, 10 min demo, 15 min partner practice.
 * **Fatigue Mechanics**: Focus and angle exhaust the eyes. Chain the relief of closing them directly into dropping into trance.
-* **Geometry**: 8–12 inches out, 35°–45° above eye level; crossed eyes looking up are hard to sustain. Watch for eye quiver, glassiness, blinking.
+* **Geometry**: 8-12 inches out, 35°-45° above eye level; crossed eyes looking up are hard to sustain. Watch for eye quiver, glassiness, blinking.
 * **Sensory Phenomena**: Fast induction, so follow up immediately with sensory phenomena to drive absorption.
 
 ### Negotiation
@@ -263,7 +263,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
 ### Phase 1: Eye Fixation Induction
 
-*Finger 8–12" out, 35°–45° up. Head still, eyes tracking side to side.*
+*Finger 8-12" out, 35°-45° up. Head still, eyes tracking side to side.*
 
 > "Which eye wants to blink first, the left or the right? My left or your left? And the one that's left, right?"
 
@@ -301,7 +301,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
 * 1-2-3 count-up, alert and refreshed.
 
-## 7. Theory 2: Modalities, Styles & "Tricky Brains" (20:10 – 20:30)
+## 7. Theory 2: Modalities, Styles & "Tricky Brains" (20:10 - 20:30)
 
 *Why relaxation fails racing minds, neurodiverse sensory profiles, and how to harness cognitive overload.*
 
@@ -337,7 +337,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 * **On Guard**: Braces against losing control or vulnerability → High rapport. Permissive, indirect language. Transparency.
 * **Brat**: Resists direct orders (*"You will sleep"*) → Double binds, playful challenges, and rapid utilization.
 
-## 8. Practice 4: Handshake Interrupt, Fractionation & Triggers (20:30 – 21:00)
+## 8. Practice 4: Handshake Interrupt, Fractionation & Triggers (20:30 - 21:00)
 
 *Instructor showcase & advanced synthesis of the entire evening.*
 
@@ -400,7 +400,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
     > "And back, with the whole weekend still ahead of you."
 
-## 9. Closing Ceremonies & Class Dissolution (21:00 – 21:10)
+## 9. Closing Ceremonies & Class Dissolution (21:00 - 21:10)
 
 *Formal room grounding, suggestion clearing, and interpersonal de-roling.*
 
@@ -417,7 +417,7 @@ Researchers developed an [abbreviated 4-minute version in 4 minutes of instructi
 
 * Hydration, restrooms, aftercare support.
 
-## 10. Encore: Confusion Inductions & The "I Don't Know" Game (21:10 – 21:30)
+## 10. Encore: Confusion Inductions & The "I Don't Know" Game (21:10 - 21:30)
 
 *Post-closing showcase demo and high-energy party game.*
 
@@ -490,7 +490,7 @@ Rapid, continuous sensory layering:
 
     > "Do you know what a good subject you are? You DO know. Awake now, all those answers coming back!"
 
-## 11. Open Floor & Free Play (21:30 – 22:00+)
+## 11. Open Floor & Free Play (21:30 - 22:00+)
 
 * Unstructured practice, debriefs, pair play, and instructor Q&A until venue close.
 
@@ -522,12 +522,12 @@ Rapid, continuous sensory layering:
 ### Charlatans, Conmen & Hypnotic Cults
 
 * **Franz Mesmer (1780s)**: Animal magnetism, lilac silk robes, iron rods in tubs of magnetized water, aristocratic swooning. Debunked by Benjamin Franklin.
-* **Dave Elman (1940s–50s)**: Ex-vaudeville showman and radio host who taught MDs and dentists how to drop patients into somnambulism in 60 seconds.
+* **Dave Elman (1940s-50s)**: Ex-vaudeville showman and radio host who taught MDs and dentists how to drop patients into somnambulism in 60 seconds.
 * **Ralph Slater & The 1952 Hypnotism Act**: The boastful American stage hypnotist whose reckless stage trauma of a young girl forced the British Parliament to regulate stage hypnosis by law.
-* **Dr. William Joseph Bryan Jr. (1950s–70s)**: Velvet-caped showman MD/JD; tainted the Boston Strangler confessions; central figure in RFK/Sirhan Sirhan Manchurian Candidate conspiracies; mysterious Vegas hotel death.
-* **Richard Bandler & NLP (1970s–80s)**: Santa Cruz cocaine scene; claiming to cure phobias in minutes; 1986 .357 Magnum murder trial and acquittal; trademark lawsuits over the human mind.
+* **Dr. William Joseph Bryan Jr. (1950s-70s)**: Velvet-caped showman MD/JD; tainted the Boston Strangler confessions; central figure in RFK/Sirhan Sirhan Manchurian Candidate conspiracies; mysterious Vegas hotel death.
+* **Richard Bandler & NLP (1970s-80s)**: Santa Cruz cocaine scene; claiming to cure phobias in minutes; 1986 .357 Magnum murder trial and acquittal; trademark lawsuits over the human mind.
 * **Ross Jeffries & Speed Seduction (1990s)**: Weaponized Ericksonian hypnosis and embedded commands into early pick-up culture (inspiration for Tom Cruise in *Magnolia*).
-* **Keith Raniere & NXIVM (2000s–10s)**: Re-packaged hypnotic fractionation and pattern-interrupts into a predatory branding cult.
+* **Keith Raniere & NXIVM (2000s-10s)**: Re-packaged hypnotic fractionation and pattern-interrupts into a predatory branding cult.
 
 ### The Kink Psychology of the Fantasy
 
