@@ -6,8 +6,6 @@ description: "A 4-hour recreational hypnosis workshop combining theory, consent,
 pagination: true
 ---
 
-Full curriculum and speaker notes for our 4-hour Speed Trance workshop -- alternating foundational mental models (Magic Circle, FRIES, Cold Control, CREAM), active subject skills, breathwork, progressive muscle relaxation, eye fixation, fractionation, and cognitive-overload games.
-
 <!-- more -->
 
 ## Overview & Logistics

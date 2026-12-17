@@ -13,6 +13,8 @@ unlisted: true
 pagination: true
 ---
 
+<!-- more -->
+
 ## 0. Opening & Room Setup (~3 min)
 
 * **Who I Am**:

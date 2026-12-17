@@ -5,7 +5,9 @@ import html as html_lib
 from mkdocs.config.defaults import MkDocsConfig
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import Files
+from mkdocs.structure.nav import Navigation
 from mkdocs.structure.pages import Page
+from mkdocs.utils.templates import TemplateContext
 
 
 @event_priority(-60)
@@ -127,3 +129,36 @@ def on_page_content(html: str, *, page: Page, config: MkDocsConfig, files: Files
         return f"{head}</h1>\n{inline_toc}{tail}"
 
     return inline_toc + "\n" + html
+
+
+@event_priority(-150)
+def on_page_context(
+    context: TemplateContext, *, page: Page, config: MkDocsConfig, nav: Navigation
+) -> TemplateContext:
+    """
+    Always prepends each post's frontmatter `description` right under its `<h2>`
+    title inside Material blog excerpt cards (`/notes/`), mirroring the subtitle
+    prepended on full post pages.
+    """
+    posts = context.get("posts")
+    if not posts:
+        return context
+
+    for excerpt in posts:
+        meta = getattr(excerpt, "meta", None) or {}
+        desc = meta.get("description")
+        content = getattr(excerpt, "content", None)
+        if not desc or not content:
+            continue
+
+        desc_html = f"<p>{html_lib.escape(str(desc).strip())}</p>"
+        if desc_html in content:
+            continue
+
+        if "</h2>" in content:
+            head, tail = content.split("</h2>", 1)
+            excerpt.content = f"{head}</h2>\n{desc_html}{tail}"
+        else:
+            excerpt.content = f"{desc_html}\n{content}"
+
+    return context

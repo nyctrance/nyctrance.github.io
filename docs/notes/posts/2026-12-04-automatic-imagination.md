@@ -6,8 +6,6 @@ description: "How Cold Control, Goal-Directed Fantasies, and Kev Sheldrake's Aut
 unlisted: true
 ---
 
-A practical look at the Automatic Imagination Model (AIM) -- how you can produce high-quality hypnotic phenomena using the power of your mind.
-
 <!-- more -->
 
 ## The Core Idea
