@@ -33,6 +33,9 @@ Very rough seed notes -- parking lot for a future talk.
 * **Numberline / playful pickup amnesia** (forgetting 4) vs. **episodic amnesia** (*"how did I get here?"* / fuzzing scene boundaries).
 * **Confabulation & narrative hijacking**: Post-hoc storytelling and choice blindness.
 * **Recovery & release**: Clearing temporary amnesia cleanly at the end of a scene.
+* **Media touchstones to mine**:
+    * ***Inception***: Planting a tiny idea deep enough that the target believes they thought of it themselves (bridging gaslighting, confabulation, and suggestion).
+    * **Memory-wipe & implanted-memory sci-fi**: ***Eternal Sunshine of the Spotless Mind*** (voluntary erasure of unwanted memories), ***Men in Black*** (instant Neuralyzer wipe paired with a brisk cover story), ***Total Recall*** (implanted memories and questioning which life is real), and ***Westworld*** (wiping back to blank neutral and sensory blind spots like *"Doesn't look like anything to me"*).
 
 ## 3. ARG & Planted-Evidence Play (Seed Notes)
 
