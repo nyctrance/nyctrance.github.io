@@ -50,7 +50,7 @@ In a layered scene like that, the sub's actual brain (L0) is emulating all of th
 
 * **Scene**: What the players are actually doing together in real life (L0).
 * **The Legend**: In espionage, a *legend* is a spy's fabricated backstory and identity -- the entire cover history that makes their cover believable. We borrow the term for the shared fictional backstory and lore that got the characters here (L1).
-* **Situation**: What the players are pretending to do today on L1+ -- where they are, who they both are, and what's happening ([sleepingirl, 2019, Ch. 9](#ref-sleepingirl)).
+* **Situation**: What the players are pretending to do today on L1+ -- where they are, who they both are, and what's happening.
 * **Kayfabe**: Pro-wrestling jargon for the shared agreement to uphold L1+ as real inside the scene.
 
 ### How the Dom Fits Into the Legend
@@ -75,7 +75,7 @@ One of the Big Questions in planning a brainwashing scene is to ask *"which part
 
 ### Tone & Emotional Arcs
 
-* **Tone & Emotional Goals** ([sleepingirl, 2019, Ch. 9](#ref-sleepingirl)): Tone (playful/campy, clinical/cold, warm/devotional, authoritative, eerie/chilling) is tied to the scene's emotional arc -- starting hurt and ending in comfort, staying mindless throughout, or chasing emotional catharsis.
+* **Tone & Emotional Goals**: Tone (playful/campy, clinical/cold, warm/devotional, authoritative, eerie/chilling) is tied to the scene's emotional arc -- starting hurt and ending in comfort, staying mindless throughout, or chasing emotional catharsis.
 * **Negative Emotion & Relief**: One major draw of brainwashing play is **relief** -- exploring the tension between *flawed free-thinker* and *perfected brainwash victim*. Amping up negative feelings (fear, shame, guilt, humiliation, inadequacy) inside a trusted scene to *earn* the relief of giving in makes the payoff dramatically more intense (think *A Clockwork Orange* converting a sociopath into a Good Boy, humiliation play, or bimbofication and mechsploitation). *(Not every scene runs on fleeing a flawed self, so knowing whether relief is the goal matters.)*
 
 ### When to End the Scene
@@ -320,16 +320,3 @@ The subject does the brainwashing to themselves. Driven by a calling they cannot
     * *Treatment -- Indulging the Loop*: **Reward** -- stop withholding and let the sub sink uninterrupted into the loop (headphones on, looping audio or mantra, gentle praise or stimulation) so they can soak in the mindless ritual without resisting anymore.
     * *Treatment -- Idol Worship*: **Reward** and **Objectification** -- the dom sits back as the serene, distant idol accepting quiet adoration or breathless praise without issuing orders, letting the devotee sink completely into mindless reverence.
 * **Further?**: **Always-On Conditioning Loops** -- automated audio or video playlists, scheduled phone reminder alerts, audio-reactive Bluetooth toys synced to favorite tracks, and curated media environments designed so idle moments funnel straight back into the loop.
-
-## 3. Works Cited & Further Reading
-
-### Books & Primary Sources
-
-* **sleepingirl (2019)**{: #ref-sleepingirl } -- *The Brainwashing Book: Hypnotic, Erotic Behaviorism and Beyond*. Situation vs. Tone scene framing, traps, RACK risk tiers, and erotic behaviorism.
-
-### Community Resources
-
-* **Mutt's Hypnosis** ([`mutthypno.com`](https://mutthypno.com)) -- Subject agency and meta-consent frameworks.
-* **Binaural Histolog** ([`binauralhistolog.com`](https://binauralhistolog.com)) -- Accessible cognitive-science perspectives on involuntariness and trance.
-* **Your Induction Sucks** ([`yourinductionsucks.fyi`](https://yourinductionsucks.fyi)) -- Practical framing, expectation, and operator/coöperator collaboration.
-* **Learn Hypnokink** ([`learnhypnokink.com`](https://learnhypnokink.com)) -- sleepingirl's free *Hypnokink 101* guide.
