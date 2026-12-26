@@ -17,3 +17,6 @@ _site/
 .jekyll-metadata
 /vendor
 Gemfile.lock
+
+# Private offline research clippings (never commit or publish)
+offline/
