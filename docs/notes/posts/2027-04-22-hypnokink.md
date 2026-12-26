@@ -86,7 +86,7 @@ We get the unconscious via Freud, though our understanding continues to evolve:
 
 ### How to Be a Good Subject
 
-* **The Automatic Imagination Model (AIM)** ([Sheldrake](#ref-sheldrake); [Automatic Imagination Model](2026-12-04-automatic-imagination.md)):
+* **The Automatic Imagination Model (AIM)** ([Sheldrake](#ref-sheldrake)):
     * **Step 0**: Do the physical action (hold your hand still, relax a muscle, follow the prompt).
     * **Step 1**: Vividly imagine the story explaining it.
     * **Step 2**: Imagine you aren't noticing yourself imagining it.
@@ -322,7 +322,7 @@ Beyond amplifying other kinks, there is an entire standalone visual and thematic
 
 ### Community Educators & Internal Notes
 
-* **[Automatic Imagination Model](2026-12-04-automatic-imagination.md)** -- Kev Sheldrake's waking imagination recipe and Cold Control.
+* **[Hypnosis Crash Course](2026-12-04-crash-course.md)** -- A 20-30 minute jam-room intro covering AIM, a waking handstick lab, starter inductions, and waking up.
 * **Mutt's Hypnosis** ([`mutthypno.com`](https://mutthypno.com)) -- *Building Subject Agency*, *The Pyramid of Meta-Consent*, and *BDSM Fundamentals for HypnoKinksters*.
 * **Your Induction Sucks** ([`yourinductionsucks.fyi`](https://yourinductionsucks.fyi)) -- *Hypnosis for Filthy Casuals*, *The Subject's Guide*, and *Not Getting Fucked*; plus **Wordweaver**{: #ref-wordweaver-tripp } ([notes on *Hypnosis Without Trance*](https://yourinductionsucks.fyi/book-notes/james-tripp---hypnosis-without-trance/)).
 * **Binaural Histolog** ([`binauralhistolog.com`](https://binauralhistolog.com)) -- *The Newbie Guide to Hypnosis*.
