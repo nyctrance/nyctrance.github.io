@@ -54,7 +54,7 @@ The munch location is posted on the [FetLife event listing](https://fetlife.com/
 
 For the safety and comfort of everyone in the room, we screen first-time attendees via FetLife DM when you RSVP. Expect a short check-in asking you to:
 
-1. Read the event FAQ and our [Consent Policy](consent.md) -- especially the [consequences of consent violations](consent.md#or-else-what).
+1. Read the event FAQ and our [Consent Policy](consent.md); especially the [consequences of consent violations](consent.md#or-else-what).
 2. Confirm that you agree to [respect the consent and privacy of your fellow attendees](consent.md#be-a-good-human).
 3. Share a sentence or two about what draws you to the event.
 
@@ -62,7 +62,7 @@ Attendance is always at organizer discretion.
 
 ## So this is a kink thing, right?
 
-It's complicated -- not overtly. Class and practice time are kept **PG-13 rated**.
+It's complicated. Not overtly. Kind of. Class and practice time are kept **PG-13 rated**.
 
 Of course we know plenty of people find hypnosis erotic or kinky, and if that's you, you're in good company! Keeping our hypno jams PG-13 keeps the room approachable and makes arranging space much simpler.
 
@@ -72,39 +72,39 @@ NYC Trance has been hosting munches since July 2025 and monthly Munches & Hypno 
 
 ### 2026
 
-#### Dec 13, 2026 -- Agency: More or Less {: .card }
+#### Dec 13, 2026: Agency: More or Less {: .card }
 
-Munch & Hypno Jam · Class: *Agency: More or Less* · [FetLife announcement →](https://fetlife.com/groups/359152/group_posts/41931443)
+Munch & Hypno Jam · Class: *Agency: More or Less* · [FetLife announcement →](https://fetlife.com/groups/359152/group_posts/41931443) · [Class notes →](notes/posts/2026-12-13-agency.md)
 
-#### Nov 12, 2026 -- PG-13 Power Exchange {: .card }
+#### Nov 12, 2026: PG-13 Power Exchange {: .card }
 
 Munch (Paris Baguette) & Hypno Jam · Class: *PG-13 Power Exchange* · [FetLife announcement →](https://fetlife.com/groups/359152/group_posts/40545693)
 
-#### Oct 18, 2026 -- Hypnosis Without Trance {: .card }
+#### Oct 18, 2026: Hypnosis Without Trance {: .card }
 
 Munch (Paris Baguette) & Hypno Jam · Class: *James Tripp's Hypnosis Without Trance framework* · [FetLife announcement →](https://fetlife.com/groups/359152/group_posts/40168831)
 
-#### Sep 25, 2026 -- Inductions & Speed Trance {: .card }
+#### Sep 25, 2026: Inductions & Speed Trance {: .card }
 
 Munch (McDonald's) & Speed Trance · Class: *Inductions & Speed Trance* · [FetLife announcement →](https://fetlife.com/groups/359152/group_posts/39754408) · [Workshop notes →](notes/posts/2026-09-25-speed-trance.md)
 
-#### Aug 2026 -- Munch {: .card }
+#### Aug 2026: Munch {: .card }
 
 NYC Trance Social munch.
 
-#### Jul 19, 2026 -- Bryant Park Munch {: .card }
+#### Jul 19, 2026: Bryant Park Munch {: .card }
 
 Munch at Bryant Park · [FetLife event →](https://fetlife.com/events/2026/07/19/nyc-trance-social-lkjtlt)
 
-#### Jun 21, 2026 -- Bryant Park Munch {: .card }
+#### Jun 21, 2026: Bryant Park Munch {: .card }
 
 Munch at Bryant Park · [FetLife event →](https://fetlife.com/events/2026/06/21/nyc-trance-social-in4n7t)
 
-#### Apr 1, 2026 -- Urban Hawker Munch {: .card }
+#### Apr 1, 2026: Urban Hawker Munch {: .card }
 
 Munch at Urban Hawker · [FetLife event →](https://fetlife.com/events/2026/04/01/nyc-trance-social-nelkrd)
 
-#### Jan 31, 2026 -- Urban Hawker Munch {: .card }
+#### Jan 31, 2026: Urban Hawker Munch {: .card }
 
 Munch at Urban Hawker · [FetLife event →](https://fetlife.com/events/2026/01/31/nyc-trance-social-rhni93)
 
