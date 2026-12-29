@@ -20,7 +20,7 @@ exercises: partnered
 ## 1. What Hypnosis Actually Is (3 min)
 
 * **Not mind control, not sleep**: Hypnosis is collaborative imagination. You stay in charge the whole time and can pause, edit, or stop any suggestion.
-* **One-line science**: You interpret the outside world and your internal state through conscious and unconscious 'higher order thoughts', and you can practice controlling your own higher order thoughts.
+* **One-line science**: You interpret the outside world and your internal state through conscious and unconscious "higher-order thoughts", and you can practice controlling them.
 * **Trance is optional**: Feeling "trancey" or deeply relaxed is fun, not a requirement for hypnotic phenomena to happen.
 
 ## 2. Your First Phenomenon: Waking Handstick (8 min)
@@ -34,8 +34,8 @@ Start with a concrete hypnotist prompt:
 Based on Kev Sheldrake's [*Free Your Mind, Part 3*](#ref-sheldrake) and Spanos's *goal-directed fantasies* ([Spanos, 1971](#ref-spanos)), here is what the subject does with that prompt from the inside:
 
 1. **Hold the physical position**: Keep your palm resting flat and still. Your muscles are already holding the stillness.
-2. **Build the metaphor from the inside**: Take the image the hypnotist gave you and imagine what it would feel like using whatever senses work best for you (weight, coolness, pressure, stiffness, or the concept itself). *(Craft note: wet concrete is one example; hypnotists can swap in a heavy magnet, glue, or iron weights if a different metaphor fits the partner better.)*
-3. **Let go of tracking your own effort**: Keep your attention on the weight and stuckness rather than checking how your muscles are holding the hand down. Small shifts count (a bit heavier, slower to start moving, a brief hesitation).
+2. **Build the metaphor from the inside**: Take the image the hypnotist gave you and imagine what it would feel like using whatever senses work best for you (weight, coolness, pressure, stiffness, or the concept itself). *(Craft note: wet concrete is one example; hypnotists can swap in a heavy magnet, glue, or iron weights if a different metaphor fits your partner better.)*
+3. **Let go of tracking your own effort**: Keep your attention on the weight and stuckness, not on how your muscles are holding your hand down. Small shifts count (a bit heavier, slower to start moving, a brief hesitation).
 
 ### Anatomy of a Hypno Scene
 
@@ -50,49 +50,42 @@ Run the whole arc from negotiation through explicit release and check-in (about 
 
 Inductions focus attention and signal that hypnotic play has started. Pick whichever one fits your partner and the room.
 
-### Counting Deepener (Right After an Induction)
+### Counting Deepener
 
-Rapid inductions produce a light drop, so move straight into a counting deepener rather than going silent:
+* **When & why**: Rapid inductions produce a light drop, so move straight into a counting deepener right after an induction; don't just go silent. It gives your partner an easy suggestion to follow, lets them settle in, and gives you live feedback as they respond.
+* **How**: Count slowly down from 10 to 1, pairing each number with an exhale or a small physical cue (*"10, letting your shoulders drop... 9, breathing slower..."*).
 
-* Count slowly down from 10 to 1, pairing each number with an exhale or a small physical cue (*"10, letting your shoulders drop... 9, breathing slower..."*).
-* **Why do this**: It gives your partner an easy suggestion to follow, lets them settle in, and gives you live feedback as you watch them relax and respond.
+### Cerbone Butterfly
 
-### Cerbone Butterfly (Visual Tracking + Pattern Interrupt)
-
-Adapted from John Cerbone (see [Wiseman, 2015, Ch. 15](#ref-wiseman-sg)):
-
+* **How it works**: Visual tracking tires the eyes, and a sudden drop creates a pattern interrupt (adapted from John Cerbone; see [Wiseman, 2015, Ch. 15](#ref-wiseman-sg)).
 * Start seated with a brief yes-set (*"Ready to try this?"*).
 * Move one flat hand in an erratic fluttering pattern (or inverted-T) about 14-16 inches in front of your partner's eyes; ask them to follow your fingers with their head still.
 * On eye flutter or glazing, drop your hand straight down past their line of sight and say *"Sleep!"* (or *"Drop!"*).
 * Go straight into your counting deepener.
 
-### Kinaesthetic Inductions (Requires Touch Consent)
+### Kinesthetic Inductions
 
-Both of these use physical pressure, movement, and surprise rather than long verbal scripts:
-
+* **How it works**: Physical pressure, movement, and surprise replace a long verbal script. **Requires touch consent.**
 * **The 8-Word Induction** (Cal Banyan; see [Wiseman, 2015, Ch. 15](#ref-wiseman-sg)): Seated in a straight-backed chair with eye contact, hold your palm up and have your partner press their palm down against yours. Deliver the eight words: **"Press on my hand. Close your eyes... Sleep!"** On *"Sleep!"*, drop your hand away from underneath, steady their shoulder as they dip forward, and go straight into your counting deepener.
-* **Two-Hand Squeeze** ([Wiseman, 2017, *Mind Play*](#ref-wiseman-mp)): Facing each other (seated, or standing with a chair ready behind them), hold both hands loosely with eye contact. Teach a cross-hand rule: *"When I squeeze your left hand, you squeeze my right; when I squeeze your right, you squeeze my left."* Practice slowly, then speed up random squeezes while pacing heaviness and drowsiness. Once the rhythm settles, squeeze *both* hands at once, pull forward slightly (catch and steady them), and say *"Sleep!"*. Go straight into your counting deepener.
+* **Two-Hand Squeeze** ([Wiseman, 2017, *Mind Play*](#ref-wiseman-mp)): Facing each other (seated, or standing with a chair ready behind them), hold both hands loosely with eye contact. Teach a cross-hand rule: *"When I squeeze your left hand, you squeeze my right; when I squeeze your right, you squeeze my left."* Practice slowly, then speed up random squeezes while suggesting heaviness and drowsiness. Once the rhythm settles, squeeze *both* hands at once, pull forward slightly (catch and steady them), and say *"Sleep!"*. Go straight into your counting deepener.
 
-### Confusion Countdown (Cognitive Overload)
+### Confusion Countdown
 
-From [Wiseman, 2015, Ch. 12](#ref-wiseman-sg) *(skip if your partner feels anxious, since overload can feel agitating)*:
-
+* **How it works**: Cognitive overload crowds working memory until letting go feels like relief (from [Wiseman, 2015, Ch. 12](#ref-wiseman-sg)). Skip if your partner feels anxious, since overload can feel agitating.
 * Have your partner gaze slightly upward and count down from 100, closing their eyes on even numbers and opening them on odds.
-* Once a rhythm forms, skip numbers or invert cues (*"81 to let go, 80 to stay heavy"*). If they track the numbers too easily, toss in out-of-sequence filler between counts (for example, *"reminds me of the '72 Dolphins, though there were only 45 of them"*).
+* Once a rhythm forms, skip numbers or invert cues (*"81 to let go, 80 to stay heavy"*). If they track the numbers too easily, toss in out-of-sequence numbers or number homophones between counts (for example, *"which reminds me, I ate two apples for lunch at four"*).
 * As soon as their eyes stay closed on an odd number (or they miss a beat), **keep counting down into a deepener**: *"Keep your eyes closed now, and relax twice as deeply on odd numbers as you do on even numbers."*
 
-### Fractionation (Up-and-Down Momentum)
+### Fractionation
 
-Adapted from Nongard (see [Wiseman, 2015, Ch. 14](#ref-wiseman-sg)):
-
+* **How it works**: Rapidly cycling in and out of trance builds downward momentum with each pass (adapted from Richard Nongard; see [Wiseman, 2015, Ch. 14](#ref-wiseman-sg)).
 * Have your partner close their eyes while you count 5 down to 1 into easy relaxation.
 * Have them open their eyes briefly, then close them again on an exhale, noting that each cycle feels easier and heavier than the last.
 * Repeat 3-4 passes.
 
-### Bonus No-Touch Option: Fast PMR / Reverse PMR
+### PMR Variants
 
-From [sleepingirl (2024)](#ref-sleepingirl-pmr) *(a body-scan option rather than a touch-based kinaesthetic induction)*:
-
+* **How it works**: A no-touch body scan using physical release (or brief tension then release) to build an easy yes-set (from [sleepingirl (2024)](#ref-sleepingirl-pmr)).
 * **Fast PMR**: Sweep from jaw to shoulders, arms, chest, and legs, noticing a small release in each area without lingering long enough to get bored.
 * **Reverse PMR**: For tense or energized partners, briefly *build* muscle tension first and let it drop on an exhale.
 
