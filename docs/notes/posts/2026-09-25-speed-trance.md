@@ -4,6 +4,8 @@ title: "Speed Trance: Workshop Outline & Speaker Notes"
 slug: speed-trance
 description: "A 4-hour recreational hypnosis workshop combining theory, consent, and alternating partner practice."
 pagination: true
+duration: 4h
+exercises: partnered
 ---
 
 <!-- more -->

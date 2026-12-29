@@ -7,6 +7,8 @@ description: >
     and how to debug what gets in the way when phenomena stall.
 unlisted: true
 pagination: true
+duration: 45-60m
+exercises: afterwards
 ---
 
 <!-- more -->

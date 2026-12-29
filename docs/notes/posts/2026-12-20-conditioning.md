@@ -10,6 +10,8 @@ description: >
     scene.
 unlisted: true
 pagination: true
+duration: 45-60m
+exercises: afterwards
 ---
 
 <!-- more -->

@@ -4,6 +4,8 @@ title: "Hypnosis Crash Course"
 slug: crash-course
 description: "A 20-30 minute jam-room crash course covering consent, how hypnosis works in plain English, a waking handstick lab, starter inductions, and waking up."
 pagination: true
+duration: 20-30m
+exercises: partnered
 ---
 
 <!-- more -->

@@ -8,6 +8,8 @@ description: >
     plus pickup games, session mechanics, edgeplay, and planted-evidence setups.
 unlisted: true
 pagination: true
+duration: 45-60m
+exercises: afterwards
 ---
 
 <!-- more -->

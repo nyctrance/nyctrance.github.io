@@ -11,6 +11,8 @@ description: >
 
 unlisted: true
 pagination: true
+duration: 75m
+exercises: solo-only
 ---
 
 <!-- more -->
